@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHAAN '26 — Shaan-E-Utsav | Official Registration & Media Portal</title>
+
+  <!-- Google Fonts: Cinzel Decorative, Cinzel, Plus Jakarta Sans & Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            shaan: {
+              obsidian: '#240309',
+              deep: '#36050E',
+              maroon: '#4E0815',
+              crimson: '#741123',
+              gold: '#C8963E',
+              goldBright: '#ECC46E',
+              goldPale: '#F8E9C8',
+              ivory: '#FCF7ED',
+              parchment: '#F3E7CE',
+              ajrak: '#14293D',
+              ink: '#1E1214'
+            }
+          },
+          fontFamily: {
+            decorative: ['Cinzel Decorative', 'serif'],
+            cinzel: ['Cinzel', 'serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Rich Parchment & Subtle Ajrak / Mandala Pattern Backdrop */
+    body {
+      background-color: #FCF7ED;
+      background-image:
+        radial-gradient(circle at 15% 8%, rgba(200, 150, 62, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 85% 92%, rgba(78, 8, 21, 0.10) 0%, transparent 45%),
+        url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C8963E' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z'/%3E%3Ccircle cx='32' cy='32' r='8'/%3E%3Ccircle cx='32' cy='4' r='2'/%3E%3Ccircle cx='60' cy='32' r='2'/%3E%3Ccircle cx='32' cy='60' r='2'/%3E%3Ccircle cx='4' cy='32' r='2'/%3E%3C/g%3E%3C/svg%3E");
+      color: #1E1214;
+      overflow-x: hidden;
+    }
+
+    /* Decorative Ajrak / Gold Filigree Border Strip */
+    .ajrak-border-strip {
+      height: 8px;
+      background: repeating-linear-gradient(
+        90deg,
+        #240309 0px,
+        #240309 14px,
+        #C8963E 14px,
+        #C8963E 20px,
+        #741123 20px,
+        #741123 34px,
+        #ECC46E 34px,
+        #ECC46E 40px
+      );
+    }
+
+    /* Luxury Preloader Overlay */
+    #preloaderOverlay {
+      background: radial-gradient(circle at 50% 42%, #4E0815 0%, #36050E 55%, #240309 100%);
+      transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.65s ease;
+    }
+    #preloaderOverlay.preloader-exit {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* SVG Royal Mandap / Jhulelal Arch Stroke Animation */
+    .mandap-stroke {
+      stroke-dasharray: 640;
+      stroke-dashoffset: 640;
+      animation: drawMandap 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes drawMandap {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Metallic Gold Shimmer Typography */
+    .gold-shimmer-title {
+      background: linear-gradient(115deg, #C8963E 0%, #FFF5D6 28%, #ECC46E 52%, #A4721E 76%, #F8E9C8 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldSweep 2.4s linear infinite, royalRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes goldSweep {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+    @keyframes royalRise {
+      0% { opacity: 0; transform: translateY(14px) scale(0.95); letter-spacing: 0.24em; }
+      100% { opacity: 1; transform: translateY(0) scale(1); letter-spacing: 0.14em; }
+    }
+
+    /* Smooth Entrance for Dynamic Cards & Participant Rows */
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-fade-in {
+      animation: slideFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Form Controls */
+    .shaan-input {
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+    .shaan-input:focus {
+      outline: none;
+      border-color: #4E0815;
+      box-shadow: 0 0 0 3px rgba(200, 150, 62, 0.34);
+      background-color: #FFFFFF;
+    }
+    .shaan-input.input-invalid {
+      border-color: #DC2626 !important;
+      background-color: #FEF2F2 !important;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+    }
+
+    /* Left Slide-out Drawer */
+    #drawerBackdrop { transition: opacity 0.28s ease; }
+    #drawerPanel { transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #FCF7ED; }
+    ::-webkit-scrollbar-thumb { background: #4E0815; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-shaan-maroon selection:text-shaan-goldPale">
+
+  <!-- ===================================================================== -->
+  <!-- 1. LUXURY ROYAL PRELOADER (~2.2s + INSTANT SKIP BUTTON)               -->
+  <!-- ===================================================================== -->
+  <div id="preloaderOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-5 text-center select-none overflow-hidden">
+    <canvas id="goldDustCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+    <!-- Ornate Inner Double Frame -->
+    <div class="absolute inset-3 sm:inset-7 border border-shaan-gold/30 rounded-2xl pointer-events-none"></div>
+    <div class="absolute inset-5 sm:inset-9 border border-shaan-gold/15 rounded-xl pointer-events-none"></div>
+
+    <div class="relative z-10 flex flex-col items-center max-w-xl">
+      <!-- Intricate SVG Royal Mandap / Jhulelal Arch Filigree -->
+      <svg class="w-52 h-28 sm:w-64 sm:h-32 mb-2" viewBox="0 0 280 130" fill="none">
+        <path
+          class="mandap-stroke"
+          d="M16 120 C16 74, 52 68, 76 48 C100 28, 122 24, 140 10 C158 24, 180 28, 204 48 C228 68, 264 74, 264 120"
+          stroke="#ECC46E"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+        <path
+          class="mandap-stroke"
+          style="animation-delay: 0.18s;"
+          d="M36 120 C36 82, 66 76, 88 58 C108 42, 126 36, 140 24 C154 36, 172 42, 192 58 C214 76, 244 82, 244 120"
+          stroke="#C8963E"
+          stroke-width="1.15"
+          stroke-opacity="0.8"
+          stroke-linecap="round"
+        />
+        <circle cx="140" cy="10" r="3.5" fill="#ECC46E" />
+        <path d="M140 2 C143 6, 143 9, 140 11 C137 9, 137 6, 140 2 Z" fill="#FFF5D6" />
+        <circle cx="76" cy="54" r="2.2" fill="#ECC46E" />
+        <circle cx="204" cy="54" r="2.2" fill="#ECC46E" />
+        <line x1="16" y1="120" x2="264" y2="120" stroke="#C8963E" stroke-width="1.2" stroke-opacity="0.6" />
+      </svg>
+
+      <p class="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.28em] text-shaan-goldPale/85 mb-2">
+        H.R. College of Commerce &amp; Economics • Sindhi Society
+      </p>
+
+      <h1 class="gold-shimmer-title font-decorative text-3xl sm:text-5xl md:text-6xl font-black uppercase leading-tight">
+        SHAAN '26
+      </h1>
+
+      <p class="font-cinzel text-sm sm:text-lg font-extrabold tracking-[0.24em] text-shaan-goldBright uppercase mt-1">
+        SHAAN-E-UTSAV
+      </p>
+
+      <div class="w-48 h-[1px] bg-gradient-to-r from-transparent via-shaan-goldBright to-transparent my-3"></div>
+
+      <p class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-shaan-goldPale">
+        THE 5TH EDITION • 21 • 22 • 23 DECEMBER 2026
+      </p>
+      <p class="font-serif italic text-sm sm:text-base text-shaan-goldPale/80 mt-1">
+        “Where Every Celebration Becomes a Wedding Story”
+      </p>
+    </div>
+
+    <button
+      type="button"
+      id="skipPreloaderBtn"
+      class="absolute bottom-6 right-6 z-20 px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-widest text-shaan-goldPale hover:text-white border border-shaan-gold/55 hover:border-shaan-goldBright bg-shaan-obsidian/70 backdrop-blur-xs transition cursor-pointer"
+    >
+      Enter Portal &rarr;
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. TWO-TIER INSTITUTIONAL HEADER & TOP-LEFT HAMBURGER BUTTON          -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-gradient-to-b from-shaan-obsidian via-shaan-maroon to-shaan-deep text-shaan-ivory shadow-xl">
+    <!-- Dedicated Top Utility Bar: Hamburger on Top-Left + Title -->
+    <div class="bg-shaan-obsidian/90 border-b border-shaan-gold/30">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <!-- TOP-LEFT 3-LINE HAMBURGER BUTTON -->
+          <button
+            type="button"
+            id="openDrawerBtn"
+            aria-label="Open Navigation Menu"
+            class="p-2 rounded-xl bg-shaan-maroon hover:bg-shaan-crimson text-shaan-goldBright border border-shaan-gold/55 shadow-md transition focus:outline-none shrink-0 cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+
+          <div class="truncate">
+            <span class="font-cinzel text-xs sm:text-sm font-extrabold tracking-[0.16em] text-shaan-goldBright uppercase">
+              SHAAN 5.0 &bull; OFFICIAL REGISTRATION PORTAL
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-col items-center">
+      <!-- TIER 1 (TOP ROW): H.R. COLLEGE & HSNC UNIVERSITY MUMBAI CRESTS -->
+      <div class="flex items-center justify-center gap-2.5 sm:gap-5">
+        <div class="flex items-center gap-2 bg-shaan-obsidian/70 px-2.5 py-1 rounded-xl border border-shaan-gold/40">
+          <img
+            id="crest-hr"
+            alt="H.R. College of Commerce & Economics Crest"
+            class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg object-contain bg-shaan-ivory p-0.5 shrink-0"
+          />
+          <div class="text-left leading-tight">
+            <div class="text-[10px] sm:text-xs font-bold text-white tracking-wide">H.R. College</div>
+            <div class="text-[8px] sm:text-[9px] text-shaan-goldPale/85 uppercase tracking-wider">Commerce &amp; Economics</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 bg-shaan-obsidian/70 px-2.5 py-1 rounded-xl border border-shaan-gold/40">
+          <img
+            id="crest-hsnc"
+            alt="HSNC University Mumbai Crest"
+            class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg object-contain bg-shaan-ivory p-0.5 shrink-0"
+          />
+          <div class="text-left leading-tight">
+            <div class="text-[10px] sm:text-xs font-bold text-white tracking-wide">HSNC University</div>
+            <div class="text-[8px] sm:text-[9px] text-shaan-goldPale/85 uppercase tracking-wider">Mumbai</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIER 2 (SECOND ROW DIRECTLY BELOW): SINDHI SOCIETY & SHAAN '26 LOGOS -->
+      <div class="mt-2 pt-2 border-t border-shaan-gold/30 flex items-center justify-center gap-3 sm:gap-6">
+        <div class="flex items-center gap-2">
+          <img
+            id="crest-sindhi"
+            alt="Sindhi Society Logo"
+            class="w-9 h-9 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-shaan-gold bg-shaan-ivory shadow-sm"
+          />
+          <div class="text-left leading-tight">
+            <div class="font-cinzel text-xs sm:text-sm font-bold text-shaan-goldPale">Sindhi Society</div>
+            <div class="text-[8px] sm:text-[9px] uppercase tracking-widest text-shaan-goldPale/75">H.R. College</div>
+          </div>
+        </div>
+
+        <span class="text-shaan-goldBright text-xs">✦</span>
+
+        <button
+          type="button"
+          onclick="openHomeTab('cc')"
+          class="flex items-center gap-2 group focus:outline-none cursor-pointer"
+        >
+          <img
+            id="crest-shaan"
+            alt="SHAAN '26 Logo"
+            class="w-9 h-9 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-shaan-goldBright bg-shaan-obsidian shadow-sm group-hover:scale-105 transition"
+          />
+          <div class="text-left leading-none">
+            <div class="font-decorative text-sm sm:text-base font-bold text-shaan-goldBright tracking-wider group-hover:text-white transition">
+              SHAAN '26
+            </div>
+            <div class="text-[9px] uppercase tracking-[0.18em] text-shaan-goldPale/85 mt-0.5">
+              Shaan-E-Utsav
+            </div>
+          </div>
+        </button>
+      </div>
+    </div>
+    <div class="ajrak-border-strip"></div>
+  </header>
+
+  <!-- Post-Deadline Persistent Notice Banner (Shown automatically after 14th Dec 2026 11:59 PM IST) -->
+  <div id="lateRegistrationBanner" class="hidden bg-amber-100 border-b-2 border-red-700 text-red-950 px-4 py-2.5 text-center text-xs sm:text-sm font-bold shadow-xs">
+    <span id="lateRegistrationBannerText"></span>
+  </div>
+  <div id="backendSetupNotice" class="hidden bg-amber-50 border-b border-amber-300 text-amber-950 px-4 py-2.5 text-center text-xs sm:text-sm font-semibold">
+    Preview mode: submissions are not connected yet and will not be recorded until the administrator configures the Apps Script Web App URL.
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. SLIDE-OUT LEFT HAMBURGER DRAWER                                    -->
+  <!-- ===================================================================== -->
+  <div id="drawerOverlay" class="fixed inset-0 z-50 hidden">
+    <div id="drawerBackdrop" class="fixed inset-0 bg-shaan-obsidian/75 backdrop-blur-xs opacity-0"></div>
+
+    <aside
+      id="drawerPanel"
+      class="relative z-10 w-80 max-w-[86vw] h-full bg-shaan-ivory border-r-2 border-shaan-gold shadow-2xl flex flex-col -translate-x-full"
+    >
+      <!-- Drawer Header -->
+      <div class="bg-gradient-to-r from-shaan-obsidian to-shaan-maroon text-shaan-ivory px-5 py-4 flex items-center justify-between border-b-2 border-shaan-gold">
+        <div>
+          <div class="font-decorative text-base font-bold text-shaan-goldBright tracking-wider">SHAAN '26</div>
+          <div class="text-[10px] uppercase tracking-widest text-shaan-goldPale/85">Shaan-E-Utsav • 5th Edition</div>
+        </div>
+        <button
+          type="button"
+          id="closeDrawerBtn"
+          aria-label="Close Menu"
+          class="p-2 rounded-lg bg-shaan-obsidian/80 hover:bg-shaan-crimson text-shaan-goldBright border border-shaan-gold/45 cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- 8 Navigation Links -->
+      <nav class="flex-1 overflow-y-auto p-3.5 space-y-1.5 text-xs sm:text-sm">
+        <button
+          type="button"
+          data-nav="cc"
+          onclick="openHomeTab('cc'); closeDrawer();"
+          class="drawer-item w-full text-left px-3.5 py-3 rounded-xl font-bold bg-shaan-maroon text-shaan-goldBright flex items-center justify-between shadow-xs transition cursor-pointer"
+        >
+          <span>1. CC Event Registration</span>
+          <span>&rarr;</span>
+        </button>
+
+        <button
+          type="button"
+          data-nav="prnc"
+          onclick="openHomeTab('prnc'); closeDrawer();"
+          class="drawer-item w-full text-left px-3.5 py-3 rounded-xl font-semibold text-shaan-ink hover:bg-shaan-parchment flex items-center justify-between transition cursor-pointer"
+        >
+          <span>2. PRNC Event Registration</span>
+          <span>&rarr;</span>
+        </button>
+
+        <button
+          type="button"
+          data-nav="media"
+          onclick="scrollToMediaSection(); closeDrawer();"
+          class="drawer-item w-full text-left px-3.5 py-3 rounded-xl font-semibold text-shaan-ink hover:bg-shaan-parchment flex items-center justify-between transition cursor-pointer"
+        >
+          <span>3. Stage Media &amp; PPT Upload</span>
+          <span class="text-[10px] font-extrabold text-shaan-maroon bg-shaan-gold/30 px-2 py-0.5 rounded">MP4/MP3/PPT</span>
+        </button>
+
+        <div class="my-2 border-t border-shaan-parchment"></div>
+
+        <button
+          type="button"
+          data-nav="points"
+          onclick="switchView('points'); closeDrawer();"
+          class="drawer-item w-full text-left px-3.5 py-3 rounded-xl font-semibold text-shaan-ink hover:bg-shaan-parchment flex items-center justify-between transition cursor-pointer"
+        >
+          <span>4. Points &amp; Negative Marking</span>
+          <span class="text-[10px] font-bold text-shaan-maroon">Table</span>
+        </button>
+
+        <button
+          type="button"
+          data-nav="schedule"
+          onclick="switchView('schedule'); closeDrawer();"
+          class="drawer-item w-full text-left px-3.5 py-3 rounded-xl font-semibold text-shaan-ink hover:bg-shaan-parchment flex items-center justify-between transition cursor-pointer"
+        >
+          <span>5. Event Schedule</span>
+          <span class="text-[10px] font-bold text-shaan-maroon">Dec 21–23</span>
+        </button>
+
+        <button
+          type="button"
+          data-nav="rules"
+          onclick="switchView('rules'); closeDrawer();"
+          class="drawer-item w-full text-left px-3.5 py-3 rounded-xl font-semibold text-shaan-ink hover:bg-shaan-parchment flex items-center justify-between transition cursor-pointer"
+        >
+          <span>6. Rules, Security &amp; Restricted</span>
+          <span class="text-[10px] font-bold text-shaan-maroon">Guide</span>
+        </button>
+
+        <button
+          type="button"
+          data-nav="about"
+          onclick="switchView('about'); closeDrawer();"
+          class="drawer-item w-full text-left px-3.5 py-3 rounded-xl font-semibold text-shaan-ink hover:bg-shaan-parchment flex items-center justify-between transition cursor-pointer"
+        >
+          <span>7. About Us (Principal, H.R. &amp; Shaan)</span>
+          <span class="text-[10px] font-bold text-shaan-maroon">Info</span>
+        </button>
+
+        <button
+          type="button"
+          data-nav="contact"
+          onclick="switchView('contact'); closeDrawer();"
+          class="drawer-item w-full text-left px-3.5 py-3 rounded-xl font-semibold text-shaan-ink hover:bg-shaan-parchment flex items-center justify-between transition cursor-pointer"
+        >
+          <span>8. Contact Us</span>
+          <span class="text-[10px] font-bold text-shaan-maroon">Help</span>
+        </button>
+      </nav>
+
+      <!-- Drawer Footer -->
+      <div class="p-4 bg-shaan-parchment/80 border-t border-shaan-gold/45 text-center space-y-1">
+        <p class="font-cinzel text-xs font-extrabold text-shaan-maroon">SHAAN '26 — SHAAN-E-UTSAV</p>
+        <p class="text-[11px] text-shaan-ink/80 font-medium">21 • 22 • 23 December 2026</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 4. MAIN CONTENT WORKSPACE                                             -->
+  <!-- ===================================================================== -->
+  <main class="flex-grow py-6 sm:py-9 px-3 sm:px-6">
+    <div class="max-w-3xl mx-auto space-y-7">
+
+      <!-- ================================================================= -->
+      <!-- HOME VIEW: HERO BANNER + REGISTRATION CARD + STAGE MEDIA CARD     -->
+      <!-- ================================================================= -->
+      <div id="view-home" class="app-view space-y-7">
+
+        <!-- Ornate Royal Wedding Hero Banner -->
+        <section class="relative bg-gradient-to-br from-shaan-obsidian via-shaan-maroon to-shaan-crimson rounded-3xl p-6 sm:p-8 text-center text-shaan-ivory shadow-xl border-2 border-shaan-gold overflow-hidden">
+          <div class="pointer-events-none absolute -top-12 -left-12 w-36 h-36 rounded-full border border-shaan-gold/25"></div>
+          <div class="pointer-events-none absolute -bottom-12 -right-12 w-36 h-36 rounded-full border border-shaan-gold/25"></div>
+
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-shaan-obsidian/75 border border-shaan-gold/55 text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-shaan-goldPale mb-2.5">
+            <span>✦</span>
+            <span>The 5th Edition • 21, 22 &amp; 23 December 2026</span>
+            <span>✦</span>
+          </div>
+
+          <h2 class="font-decorative text-2xl sm:text-4xl font-black text-shaan-goldBright tracking-wider">
+            SHAAN '26 — SHAAN-E-UTSAV
+          </h2>
+          <p class="font-serif italic text-base sm:text-xl text-shaan-goldPale mt-1">
+            Where Every Celebration Becomes a Wedding Story
+          </p>
+
+          <!-- Quick Toggle Pills -->
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2 bg-shaan-obsidian/65 p-1.5 rounded-2xl border border-shaan-gold/45">
+            <button
+              type="button"
+              id="pill-cc"
+              onclick="openHomeTab('cc')"
+              class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-shaan-gold text-shaan-obsidian shadow-sm transition cursor-pointer"
+            >
+              CC Event Registration
+            </button>
+            <button
+              type="button"
+              id="pill-prnc"
+              onclick="openHomeTab('prnc')"
+              class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-shaan-goldPale hover:bg-shaan-maroon/70 transition cursor-pointer"
+            >
+              PRNC Registration
+            </button>
+            <button
+              type="button"
+              id="pill-media"
+              onclick="scrollToMediaSection()"
+              class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-shaan-goldPale hover:bg-shaan-maroon/70 transition cursor-pointer"
+            >
+              Stage Media &amp; PPT Upload &darr;
+            </button>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- CARD 1: UNIFIED REGISTRATION FORM (CC / PRNC TOGGLEABLE)        -->
+        <!-- =============================================================== -->
+        <section id="registrationCard" class="bg-white rounded-3xl shadow-xl border-2 border-shaan-gold/80 overflow-hidden">
+          <div class="bg-gradient-to-r from-shaan-maroon via-shaan-crimson to-shaan-maroon px-5 py-6 sm:px-8 text-center text-white border-b-4 border-shaan-gold">
+            <span id="regModeBadge" class="inline-block px-3.5 py-0.5 rounded-full bg-shaan-obsidian/80 border border-shaan-gold/60 text-shaan-goldBright text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] mb-2">
+              Official Contingent Portal
+            </span>
+            <h3 id="regCardTitle" class="font-cinzel text-xl sm:text-2xl font-extrabold tracking-wider text-white">
+              CC — Contingent Registration Form
+            </h3>
+            <p id="regCardSubtitle" class="text-xs sm:text-sm text-shaan-goldPale/90 mt-1">
+              Register your Contingent squad for Day 1, Day 2 &amp; Day 3 Events
+            </p>
+          </div>
+
+          <form id="eventRegistrationForm" novalidate class="p-5 sm:p-8 space-y-6">
+            <!-- Registration Deadline Disclaimer -->
+            <div class="bg-amber-50/90 border-l-4 border-shaan-gold rounded-r-2xl p-4 text-xs sm:text-sm text-shaan-ink">
+              <strong class="text-shaan-maroon">Registration Deadline:</strong> All Contingent (CC) and PRNC event registrations must be completed on or before <strong>14th December 2026, 11:59 PM</strong>.
+            </div>
+
+            <!-- Confidentiality / Rule Notice -->
+            <div id="regNoticeBanner" class="bg-shaan-ivory border-l-4 border-shaan-maroon rounded-r-2xl p-4 text-xs sm:text-sm text-shaan-ink">
+              <strong class="text-shaan-maroon">Strict Contingent Confidentiality:</strong> Do NOT reveal or write your college name anywhere in this form or inside your uploaded ID PDFs. Use only your assigned <strong>Secret CC Code</strong>.
+            </div>
+
+            <!-- 1. Full Name of CL / Team Lead -->
+            <div>
+              <label for="regLeaderName" id="regLeaderLabel" class="block text-sm font-bold text-shaan-ink mb-1.5">
+                Full Name of the CL only <span class="text-red-600">*</span>
+              </label>
+              <input
+                type="text"
+                id="regLeaderName"
+                required
+                placeholder="Enter Contingent Leader's full name"
+                class="shaan-input w-full px-4 py-3 rounded-xl border border-gray-300 bg-shaan-ivory/65 text-sm sm:text-base"
+              />
+              <p id="err-regLeaderName" class="hidden mt-1 text-xs font-semibold text-red-600">⚠ Please enter the full name.</p>
+            </div>
+
+            <!-- 2. Email & 10-Digit Phone Number -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="regEmail" class="block text-sm font-bold text-shaan-ink mb-1.5">
+                  Email Address <span class="text-red-600">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="regEmail"
+                  required
+                  placeholder="Enter active email address"
+                  class="shaan-input w-full px-4 py-3 rounded-xl border border-gray-300 bg-shaan-ivory/65 text-sm sm:text-base"
+                />
+                <p id="err-regEmail" class="hidden mt-1 text-xs font-semibold text-red-600">⚠ Please enter a valid email address.</p>
+              </div>
+
+              <div>
+                <label for="regPhone" class="block text-sm font-bold text-shaan-ink mb-1.5">
+                  Phone Number <span class="text-red-600">*</span>
+                </label>
+                <div class="flex rounded-xl overflow-hidden border border-gray-300 bg-shaan-ivory/65 focus-within:border-shaan-maroon focus-within:ring-2 focus-within:ring-shaan-gold/40 transition">
+                  <div class="flex items-center gap-1.5 px-3 bg-shaan-parchment border-r border-gray-300 select-none shrink-0">
+                    <svg class="w-5 h-3.5 rounded-[2px]" viewBox="0 0 36 24" aria-hidden="true">
+                      <rect width="36" height="8" fill="#FF9933" />
+                      <rect y="8" width="36" height="8" fill="#FFFFFF" />
+                      <rect y="16" width="36" height="8" fill="#138808" />
+                      <circle cx="18" cy="12" r="3.2" fill="none" stroke="#000080" stroke-width="0.9" />
+                    </svg>
+                    <span class="text-xs sm:text-sm font-bold text-shaan-ink">+91</span>
+                  </div>
+                  <input
+                    type="tel"
+                    id="regPhone"
+                    inputmode="numeric"
+                    maxlength="10"
+                    required
+                    placeholder="10-digit mobile number"
+                    class="w-full px-3.5 py-3 bg-transparent text-sm sm:text-base focus:outline-none"
+                  />
+                </div>
+                <p class="mt-1 text-[11px] text-gray-500">No need to add +91</p>
+                <p id="err-regPhone" class="hidden mt-0.5 text-xs font-semibold text-red-600">⚠ Enter a valid 10-digit mobile number.</p>
+              </div>
+            </div>
+
+            <!-- 3A. CC Code Dropdown (Shown in CC Mode — 14 Secret Codes Only) -->
+            <div id="ccCodeFieldWrap">
+              <label for="regCcCode" class="block text-sm font-bold text-shaan-ink mb-1.5">
+                Contingent Code (CC Code) <span class="text-red-600">*</span>
+              </label>
+              <div class="relative">
+                <select
+                  id="regCcCode"
+                  required
+                  class="shaan-input appearance-none w-full px-4 py-3 pr-10 rounded-xl border border-gray-300 bg-shaan-ivory/65 text-sm sm:text-base font-bold text-shaan-maroon cursor-pointer"
+                >
+                  <option value="" selected disabled>Choose your assigned CC Code</option>
+                  <option value="JYOT">JYOT</option>
+                  <option value="MEHNDI">MEHNDI</option>
+                  <option value="SUKHMANI">SUKHMANI</option>
+                  <option value="SAATH">SAATH</option>
+                  <option value="WEDI">WEDI</option>
+                  <option value="PAKI MISHRI">PAKI MISHRI</option>
+                  <option value="JANYA">JANYA</option>
+                  <option value="BEHRANA">BEHRANA</option>
+                  <option value="HALDI">HALDI</option>
+                  <option value="TEL BHUKI">TEL BHUKI</option>
+                  <option value="SATAVRO">SATAVRO</option>
+                  <option value="DAJO">DAJO</option>
+                  <option value="RECEPTION">RECEPTION</option>
+                  <option value="LAADA">LAADA</option>
+                </select>
+                <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-shaan-maroon text-xs">▼</span>
+              </div>
+              <p id="err-regCcCode" class="hidden mt-1 text-xs font-semibold text-red-600">⚠ Please select your assigned CC Code.</p>
+            </div>
+
+            <!-- 3B. PRNC Tag Field (Shown in PRNC Mode) -->
+            <div id="prncTagFieldWrap" class="hidden">
+              <label for="regPrncTag" class="block text-sm font-bold text-shaan-ink mb-1.5">
+                PRNC Team / College Tag <span class="text-red-600">*</span>
+              </label>
+              <input
+                type="text"
+                id="regPrncTag"
+                placeholder="Enter your College Name or PRNC Squad Tag"
+                class="shaan-input w-full px-4 py-3 rounded-xl border border-gray-300 bg-shaan-ivory/65 text-sm sm:text-base font-semibold"
+              />
+              <p id="err-regPrncTag" class="hidden mt-1 text-xs font-semibold text-red-600">⚠ Please enter your PRNC College / Squad tag.</p>
+            </div>
+
+            <!-- 4. Event Category Dropdown (No PR Activities — Only Competitive Events) -->
+            <div>
+              <label for="regCategory" class="block text-sm font-bold text-shaan-ink mb-1.5">
+                Event Category <span class="text-red-600">*</span>
+              </label>
+              <div class="relative">
+                <select
+                  id="regCategory"
+                  required
+                  class="shaan-input appearance-none w-full px-4 py-3 pr-10 rounded-xl border border-gray-300 bg-shaan-ivory/65 text-sm sm:text-base font-semibold cursor-pointer"
+                >
+                  <option value="" selected disabled>Choose Event Category</option>
+                  <option value="Literary & Business Arts">Literary &amp; Business Arts</option>
+                  <option value="Fine Arts">Fine Arts</option>
+                  <option value="Performing Arts">Performing Arts</option>
+                  <option value="Sports & Informals">Sports &amp; Informals</option>
+                </select>
+                <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-shaan-maroon text-xs">▼</span>
+              </div>
+              <p id="err-regCategory" class="hidden mt-1 text-xs font-semibold text-red-600">⚠ Please select an event category.</p>
+            </div>
+
+            <!-- 5. Dynamic Event Dropdown & Auto Rule / Min-Max Alert Banner -->
+            <div id="regEventSection" class="hidden bg-shaan-ivory p-4 sm:p-5 rounded-2xl border-2 border-shaan-gold/75 space-y-3 anim-fade-in">
+              <div>
+                <label for="regEvent" class="block text-sm font-bold text-shaan-maroon mb-1.5">
+                  Select Event <span class="text-red-600">*</span>
+                </label>
+                <div class="relative">
+                  <select
+                    id="regEvent"
+                    required
+                    class="shaan-input appearance-none w-full px-4 py-3 pr-10 rounded-xl border border-shaan-gold bg-white text-sm sm:text-base font-bold text-shaan-ink cursor-pointer"
+                  >
+                    <!-- Populated dynamically -->
+                  </select>
+                  <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-shaan-maroon text-xs">▼</span>
+                </div>
+                <p id="err-regEvent" class="hidden mt-1 text-xs font-semibold text-red-600">⚠ Please choose an event.</p>
+              </div>
+
+              <!-- Dynamic Rule & Min/Max Alert Banner -->
+              <div id="regRuleBanner" class="hidden bg-white rounded-xl p-3.5 border border-shaan-gold/80 text-xs space-y-1.5 anim-fade-in">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span id="ruleDayChip" class="px-2.5 py-0.5 rounded-md bg-shaan-maroon text-shaan-goldBright font-bold uppercase tracking-wider text-[10px]">
+                    Day 1
+                  </span>
+                  <span id="ruleSizeChip" class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-950 font-extrabold text-[11px]">
+                    Min: 2 • Max: 3
+                  </span>
+                </div>
+                <p id="ruleDetailsText" class="text-gray-800 leading-relaxed pt-0.5"></p>
+                <p id="ruleSpecialAlert" class="hidden text-red-800 font-bold bg-red-50 px-2.5 py-1.5 rounded-lg border border-red-200"></p>
+              </div>
+            </div>
+
+            <!-- 6. Team Size (In Numbers) -->
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
+                <label for="regTeamSize" class="block text-sm font-bold text-shaan-ink">
+                  Team Size (In Numbers) <span class="text-red-600">*</span>
+                </label>
+                <span id="teamSizeRangeHint" class="text-[11px] font-semibold text-shaan-maroon">
+                  Spawns individual participant name fields below
+                </span>
+              </div>
+              <input
+                type="number"
+                id="regTeamSize"
+                min="1"
+                max="20"
+                required
+                placeholder="Enter number of participants (e.g., 1, 4, 8)"
+                class="shaan-input w-full px-4 py-3 rounded-xl border border-gray-300 bg-shaan-ivory/65 text-sm sm:text-base font-bold"
+              />
+              <p id="err-regTeamSize" class="hidden mt-1 text-xs font-semibold text-red-600">⚠ Please enter a valid team size within event limits.</p>
+            </div>
+
+            <!-- DYNAMIC INDIVIDUAL PARTICIPANT NAME INPUTS (NO COMMA SYSTEM) -->
+            <div id="participantsBox" class="hidden bg-shaan-ivory/85 border-2 border-shaan-gold/70 rounded-2xl p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between border-b border-shaan-parchment pb-2">
+                <h4 class="font-cinzel text-xs sm:text-sm font-extrabold text-shaan-maroon uppercase tracking-wider">
+                  Participating Members' Full Names
+                </h4>
+                <span id="participantsCountBadge" class="px-2.5 py-0.5 rounded-full bg-shaan-maroon text-shaan-goldBright text-[11px] font-bold">
+                  0 Participants
+                </span>
+              </div>
+              <p id="participantsSubHint" class="text-xs text-gray-600">
+                Enter each participant's full name in their individual column below (matching your combined ID PDF order).
+              </p>
+              <div id="participantsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1"></div>
+              <p id="err-participants" class="hidden text-xs font-semibold text-red-600">⚠ Please enter every participant's full name above.</p>
+            </div>
+
+            <!-- 7. Combined College ID Cards Upload (PDF ONLY) -->
+            <div>
+              <label class="block text-sm font-bold text-shaan-ink mb-1.5">
+                Combined College ID Cards Upload <span class="text-red-600">*</span>
+              </label>
+              <div class="relative border-2 border-dashed border-shaan-maroon/45 hover:border-shaan-maroon bg-shaan-ivory/75 rounded-2xl p-4 transition cursor-pointer">
+                <input
+                  type="file"
+                  id="regCollegePdf"
+                  accept=".pdf,application/pdf"
+                  required
+                  class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                />
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div class="flex items-center gap-3">
+                    <span class="px-4 py-2 rounded-xl bg-shaan-maroon text-white font-semibold text-xs sm:text-sm shrink-0">
+                      + Upload PDF
+                    </span>
+                    <span id="regCollegePdfLabel" class="text-xs sm:text-sm text-gray-600 truncate max-w-[210px] sm:max-w-xs">
+                      No file chosen
+                    </span>
+                  </div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-shaan-maroon bg-shaan-gold/30 px-2.5 py-1 rounded-md self-start sm:self-center">
+                    .PDF ONLY (MAX 15MB)
+                  </span>
+                </div>
+              </div>
+              <p class="mt-1.5 text-xs text-red-800 font-bold">
+                Make a combined PDF of all participants' College ID Cards. FEE RECEIPTS ARE NOT ALLOWED.
+              </p>
+              <p id="err-regCollegePdf" class="hidden mt-1 text-xs font-semibold text-red-600">⚠ Please upload a valid combined College ID PDF (under 15MB).</p>
+            </div>
+
+            <!-- 8. Combined Government / Aadhar ID Upload (PDF ONLY) -->
+            <div>
+              <label class="block text-sm font-bold text-shaan-ink mb-1.5">
+                Combined Government / Aadhar ID Upload <span class="text-red-600">*</span>
+              </label>
+              <div class="relative border-2 border-dashed border-shaan-maroon/45 hover:border-shaan-maroon bg-shaan-ivory/75 rounded-2xl p-4 transition cursor-pointer">
+                <input
+                  type="file"
+                  id="regAadharPdf"
+                  accept=".pdf,application/pdf"
+                  required
+                  class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                />
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div class="flex items-center gap-3">
+                    <span class="px-4 py-2 rounded-xl bg-shaan-maroon text-white font-semibold text-xs sm:text-sm shrink-0">
+                      + Upload PDF
+                    </span>
+                    <span id="regAadharPdfLabel" class="text-xs sm:text-sm text-gray-600 truncate max-w-[210px] sm:max-w-xs">
+                      No file chosen
+                    </span>
+                  </div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-shaan-maroon bg-shaan-gold/30 px-2.5 py-1 rounded-md self-start sm:self-center">
+                    .PDF ONLY (MAX 15MB)
+                  </span>
+                </div>
+              </div>
+              <p class="mt-1.5 text-xs text-gray-700 font-bold">
+                Make a combined PDF of all participants' Aadhar / Govt ID Cards.
+              </p>
+              <p id="err-regAadharPdf" class="hidden mt-1 text-xs font-semibold text-red-600">⚠ Please upload a valid combined Aadhar / Govt ID PDF (under 15MB).</p>
+            </div>
+
+            <!-- 9. Declaration Checkbox & Submit Button -->
+            <div class="pt-3 border-t border-shaan-parchment space-y-4">
+              <label class="flex items-start gap-3 cursor-pointer select-none">
+                <input type="checkbox" id="regDeclaration" required class="mt-1 w-4 h-4 rounded border-gray-400 text-shaan-maroon focus:ring-shaan-gold" />
+                <span class="text-xs sm:text-sm text-gray-800 leading-relaxed">
+                  I verify that all participant details and combined ID PDFs are genuine, and I acknowledge that non-participation after registration attracts <strong>-1,000 negative points</strong>. <span class="text-red-600 font-bold">*</span>
+                </span>
+              </label>
+              <p id="err-regDeclaration" class="hidden text-xs font-semibold text-red-600">⚠ Please accept the declaration checkbox above.</p>
+
+              <!-- Registration Deadline Disclaimer -->
+              <div class="bg-amber-50/90 border border-shaan-gold/70 rounded-xl px-4 py-3 text-xs text-shaan-ink leading-relaxed">
+                <strong class="text-shaan-maroon">Registration Deadline:</strong> All Contingent (CC) and PRNC event registrations must be completed on or before <strong>14th December 2026, 11:59 PM</strong>.
+              </div>
+
+              <button
+                type="submit"
+                id="regSubmitBtn"
+                class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-shaan-obsidian via-shaan-maroon to-shaan-obsidian hover:from-shaan-maroon hover:to-shaan-crimson text-white font-cinzel font-bold text-sm sm:text-base tracking-[0.16em] uppercase shadow-lg border border-shaan-gold transition transform active:scale-[0.99] cursor-pointer"
+              >
+                Register Contingent
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- CARD 2 (DIRECTLY BELOW ON HOMEPAGE): STAGE MEDIA & PPT UPLOAD   -->
+        <!-- =============================================================== -->
+        <section id="mediaUploadSection" class="bg-white rounded-3xl shadow-xl border-2 border-shaan-gold/80 overflow-hidden">
+          <div class="bg-gradient-to-r from-shaan-obsidian via-shaan-maroon to-shaan-obsidian px-5 py-6 sm:px-8 text-center text-white border-b-4 border-shaan-gold">
+            <span class="inline-block px-3.5 py-0.5 rounded-full bg-shaan-gold text-shaan-obsidian text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.2em] mb-2">
+              Deadline: 15th December 2026 (For Both CC &amp; PRNC Entries)
+            </span>
+            <h3 class="font-cinzel text-xl sm:text-2xl font-extrabold text-shaan-goldBright tracking-wider">
+              Stage Audio, Backdrop Video &amp; Presentation Upload
+            </h3>
+            <p class="text-xs sm:text-sm text-shaan-goldPale/90 mt-1">
+              Submit Dance &amp; Drama MP4, Fashion Show MP3/MP4, or Business Pitch PPTs directly to the Events Department
+            </p>
+          </div>
+
+          <form id="stageMediaForm" novalidate class="p-5 sm:p-8 space-y-5">
+            <!-- 1. Entry Type: Contingent (CC) vs PRNC -->
+            <div>
+              <label class="block text-sm font-bold text-shaan-ink mb-1.5">
+                Entry Type <span class="text-red-600">*</span>
+              </label>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="flex items-center justify-center gap-2 p-3 rounded-xl border-2 border-shaan-maroon bg-shaan-ivory cursor-pointer font-bold text-xs sm:text-sm text-shaan-maroon" id="mediaTypeLabelCC">
+                  <input type="radio" name="mediaEntryType" value="CC" checked class="accent-shaan-maroon" />
+                  <span>Contingent (CC)</span>
+                </label>
+                <label class="flex items-center justify-center gap-2 p-3 rounded-xl border border-gray-300 bg-white cursor-pointer font-semibold text-xs sm:text-sm text-shaan-ink" id="mediaTypeLabelPRNC">
+                  <input type="radio" name="mediaEntryType" value="PRNC" class="accent-shaan-maroon" />
+                  <span>PRNC Entry</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 2A. CC Code Dropdown (14 Secret Codes) -->
+            <div id="mediaCcSelectWrap">
+              <label for="mediaCcCode" class="block text-sm font-bold text-shaan-ink mb-1.5">
+                Contingent Code (CC Code) <span class="text-red-600">*</span>
+              </label>
+              <div class="relative">
+                <select
+                  id="mediaCcCode"
+                  required
+                  class="shaan-input appearance-none w-full px-4 py-3 pr-10 rounded-xl border border-gray-300 bg-shaan-ivory/65 text-sm sm:text-base font-bold text-shaan-maroon cursor-pointer"
+                >
+                  <option value="" selected disabled>Choose your assigned CC Code</option>
+                  <option value="JYOT">JYOT</option>
+                  <option value="MEHNDI">MEHNDI</option>
+                  <option value="SUKHMANI">SUKHMANI</option>
+                  <option value="SAATH">SAATH</option>
+                  <option value="WEDI">WEDI</option>
+                  <option value="PAKI MISHRI">PAKI MISHRI</option>
+                  <option value="JANYA">JANYA</option>
+                  <option value="BEHRANA">BEHRANA</option>
+                  <option value="HALDI">HALDI</option>
+                  <option value="TEL BHUKI">TEL BHUKI</option>
+                  <option value="SATAVRO">SATAVRO</option>
+                  <option value="DAJO">DAJO</option>
+                  <option value="RECEPTION">RECEPTION</option>
+                  <option value="LAADA">LAADA</option>
+                </select>
+                <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-shaan-maroon text-xs">▼</span>
+              </div>
+              <p id="err-mediaCcCode" class="hidden mt-1 text-xs font-semibold text-red-600">⚠ Please select your CC Code.</p>
+            </div>
+
+            <!-- 2B. PRNC Squad / Team Tag (When PRNC Radio Selected) -->
+            <div id="mediaPrncInputWrap" class="hidden">
+              <label for="mediaPrncCode" class="block text-sm font-bold text-shaan-ink mb-1.5">
+                PRNC Team Name / Code <span class="text-red-600">*</span>
+              </label>
+              <input
+                type="text"
+                id="mediaPrncCode"
+                placeholder="Enter your PRNC Team Name or College Tag"
+                class="shaan-input w-full px-4 py-3 rounded-xl border border-gray-300 bg-shaan-ivory/65 text-sm sm:text-base font-semibold"
+              />
+              <p id="err-mediaPrncCode" class="hidden mt-1 text-xs font-semibold text-red-600">⚠ Please enter your PRNC Team Name / Code.</p>
+            </div>
+
+            <!-- 3. CL / Team Lead Name & Phone -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="mediaLeadName" class="block text-sm font-bold text-shaan-ink mb-1.5">
+                  CL / Team Lead Name <span class="text-red-600">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="mediaLeadName"
+                  required
+                  placeholder="Enter submitter's full name"
+                  class="shaan-input w-full px-4 py-3 rounded-xl border border-gray-300 bg-shaan-ivory/65 text-sm sm:text-base"
+                />
+                <p id="err-mediaLeadName" class="hidden mt-1 text-xs font-semibold text-red-600">⚠ Please enter the CL / Team Lead name.</p>
+              </div>
+
+              <div>
+                <label for="mediaPhone" class="block text-sm font-bold text-shaan-ink mb-1.5">
+                  Phone Number <span class="text-red-600">*</span>
+                </label>
+                <div class="flex rounded-xl overflow-hidden border border-gray-300 bg-shaan-ivory/65 focus-within:border-shaan-maroon focus-within:ring-2 focus-within:ring-shaan-gold/40 transition">
+                  <div class="flex items-center gap-1.5 px-3 bg-shaan-parchment border-r border-gray-300 select-none shrink-0">
+                    <span class="text-xs sm:text-sm font-bold text-shaan-ink">+91</span>
+                  </div>
+                  <input
+                    type="tel"
+                    id="mediaPhone"
+                    inputmode="numeric"
+                    maxlength="10"
+                    required
+                    placeholder="10-digit mobile number"
+                    class="w-full px-3.5 py-3 bg-transparent text-sm sm:text-base focus:outline-none"
+                  />
+                </div>
+                <p class="mt-1 text-[11px] text-gray-500">No need to add +91</p>
+                <p id="err-mediaPhone" class="hidden mt-0.5 text-xs font-semibold text-red-600">⚠ Enter a valid 10-digit mobile number.</p>
+              </div>
+            </div>
+
+            <!-- 4. Event Selection (3 Specific Stage/Pitch Events) -->
+            <div>
+              <label for="mediaEventSelect" class="block text-sm font-bold text-shaan-ink mb-1.5">
+                Event Selection <span class="text-red-600">*</span>
+              </label>
+              <div class="relative">
+                <select
+                  id="mediaEventSelect"
+                  required
+                  class="shaan-input appearance-none w-full px-4 py-3 pr-10 rounded-xl border border-gray-300 bg-shaan-ivory/65 text-sm sm:text-base font-bold text-shaan-maroon cursor-pointer"
+                >
+                  <option value="" selected disabled>Choose Event for Media / PPT Upload</option>
+                  <option value="Dance and Drama">Hunar Ji Pechan — Dance &amp; Drama (Day 3) [MP4 ONLY]</option>
+                  <option value="Fashion Show">Darbar-E-Shaan — Fashion Show (Day 3) [MP3 or MP4]</option>
+                  <option value="PPTs">Munafe Ji Mehfil — Business Event / Case Study (Day 1) [PPT / PPTX ONLY]</option>
+                </select>
+                <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-shaan-maroon text-xs">▼</span>
+              </div>
+              <p id="err-mediaEventSelect" class="hidden mt-1 text-xs font-semibold text-red-600">⚠ Please choose an event.</p>
+            </div>
+
+            <!-- Bold Rule Notice for Selected Event -->
+            <div id="mediaRuleAlert" class="hidden bg-amber-50 border-l-4 border-shaan-maroon rounded-r-2xl p-4 text-xs sm:text-sm text-shaan-ink font-bold anim-fade-in">
+              <span id="mediaRuleAlertText"></span>
+            </div>
+
+            <!-- 5. Dynamic File Upload Dropzone (Up to 30MB) -->
+            <div>
+              <label class="block text-sm font-bold text-shaan-ink mb-1.5">
+                Upload File <span class="text-red-600">*</span>
+              </label>
+              <div class="relative border-2 border-dashed border-shaan-maroon/45 hover:border-shaan-maroon bg-shaan-ivory/75 rounded-2xl p-4 transition cursor-pointer">
+                <input
+                  type="file"
+                  id="mediaFileInput"
+                  accept=".mp4,.mp3,.ppt,.pptx"
+                  required
+                  class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                />
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div class="flex items-center gap-3">
+                    <span class="px-4 py-2 rounded-xl bg-shaan-maroon text-white font-semibold text-xs sm:text-sm shrink-0">
+                      + Choose File
+                    </span>
+                    <span id="mediaFileStatus" class="text-xs sm:text-sm text-gray-600 truncate max-w-[210px] sm:max-w-xs">
+                      Select an event above first
+                    </span>
+                  </div>
+                  <span id="mediaFormatBadge" class="text-[10px] font-bold uppercase tracking-wider text-shaan-maroon bg-shaan-gold/30 px-2.5 py-1 rounded-md self-start sm:self-center">
+                    MAX 30MB
+                  </span>
+                </div>
+              </div>
+              <p id="err-mediaFileInput" class="hidden mt-1 text-xs font-semibold text-red-600">⚠ Please upload a valid file matching the event format (under 30MB).</p>
+            </div>
+
+            <button
+              type="submit"
+              id="mediaSubmitBtn"
+              class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-shaan-obsidian via-shaan-maroon to-shaan-obsidian hover:from-shaan-maroon hover:to-shaan-crimson text-white font-cinzel font-bold text-sm sm:text-base tracking-[0.16em] uppercase shadow-lg border border-shaan-gold transition transform active:scale-[0.99] cursor-pointer"
+            >
+              Submit Stage Media / Presentation
+            </button>
+          </form>
+        </section>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- VIEW 2: POINTS & NEGATIVE MARKING SYSTEM (HAMBURGER DRAWER ONLY)  -->
+      <!-- ================================================================= -->
+      <section id="view-points" class="app-view hidden bg-white rounded-3xl shadow-xl border-2 border-shaan-gold/80 overflow-hidden">
+        <div class="bg-gradient-to-r from-shaan-obsidian via-shaan-maroon to-shaan-obsidian px-6 py-7 text-center text-white border-b-4 border-shaan-gold">
+          <h2 class="font-cinzel text-2xl sm:text-3xl font-extrabold text-shaan-goldBright tracking-wider">
+            Points &amp; Negative Marking System
+          </h2>
+          <p class="text-xs sm:text-sm text-shaan-goldPale/85 mt-1">
+            Official Scoring Table, PR Milestones &amp; Penalties — SHAAN '26
+          </p>
+        </div>
+
+        <div class="p-5 sm:p-8 space-y-8">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="font-cinzel text-base sm:text-lg font-extrabold text-shaan-maroon">
+                1. Inter-Collegiate Event Scoring Table
+              </h3>
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-950 font-extrabold text-xs">
+                Participation: +500 Points
+              </span>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-shaan-gold/70">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-shaan-maroon text-shaan-goldBright font-cinzel uppercase tracking-wider">
+                    <th class="py-3 px-4">Event Name</th>
+                    <th class="py-3 px-3 text-right">1st Place</th>
+                    <th class="py-3 px-3 text-right">2nd Place</th>
+                    <th class="py-3 px-3 text-right">3rd Place</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-shaan-parchment bg-white">
+                  <tr><td class="py-2.5 px-4 font-bold">Munafe Ji Mehfil</td><td class="py-2.5 px-3 text-right font-bold text-shaan-maroon">10,000</td><td class="py-2.5 px-3 text-right">6,000</td><td class="py-2.5 px-3 text-right">4,000</td></tr>
+                  <tr><td class="py-2.5 px-4 font-bold">Rang Ji Riwaayat</td><td class="py-2.5 px-3 text-right font-bold text-shaan-maroon">5,000</td><td class="py-2.5 px-3 text-right">4,000</td><td class="py-2.5 px-3 text-right">2,000</td></tr>
+                  <tr><td class="py-2.5 px-4 font-bold">Soch Ji Takraar</td><td class="py-2.5 px-3 text-right font-bold text-shaan-maroon">5,000</td><td class="py-2.5 px-3 text-right">4,000</td><td class="py-2.5 px-3 text-right">2,000</td></tr>
+                  <tr><td class="py-2.5 px-4 font-bold">Gum Thiyal Khazaano</td><td class="py-2.5 px-3 text-right font-bold text-shaan-maroon">8,000</td><td class="py-2.5 px-3 text-right">4,000</td><td class="py-2.5 px-3 text-right">2,000</td></tr>
+                  <tr><td class="py-2.5 px-4 font-bold">Taqat Jo Muqablo</td><td class="py-2.5 px-3 text-right font-bold text-shaan-maroon">6,000</td><td class="py-2.5 px-3 text-right">5,000</td><td class="py-2.5 px-3 text-right">3,000</td></tr>
+                  <tr><td class="py-2.5 px-4 font-bold">Shikaar-E-Jeet</td><td class="py-2.5 px-3 text-right font-bold text-shaan-maroon">5,000</td><td class="py-2.5 px-3 text-right">4,000</td><td class="py-2.5 px-3 text-right">2,000</td></tr>
+                  <tr><td class="py-2.5 px-4 font-bold">Daur-E-Sindh</td><td class="py-2.5 px-3 text-right font-bold text-shaan-maroon">5,000</td><td class="py-2.5 px-3 text-right">4,000</td><td class="py-2.5 px-3 text-right">2,000</td></tr>
+                  <tr><td class="py-2.5 px-4 font-bold">Shaan Victory Cup</td><td class="py-2.5 px-3 text-right font-bold text-shaan-maroon">8,000</td><td class="py-2.5 px-3 text-right">4,000</td><td class="py-2.5 px-3 text-right">2,000</td></tr>
+                  <tr><td class="py-2.5 px-4 font-bold">Mehfil-E-Shaan</td><td class="py-2.5 px-3 text-right font-bold text-shaan-maroon">10,000</td><td class="py-2.5 px-3 text-right">6,000</td><td class="py-2.5 px-3 text-right">4,000</td></tr>
+                  <tr class="bg-amber-50/75"><td class="py-2.5 px-4 font-bold">Hunar Ji Pechan</td><td class="py-2.5 px-3 text-right font-extrabold text-shaan-maroon">12,000</td><td class="py-2.5 px-3 text-right font-semibold">8,000</td><td class="py-2.5 px-3 text-right font-semibold">6,000</td></tr>
+                  <tr><td class="py-2.5 px-4 font-bold">Darbar-E-Shaan</td><td class="py-2.5 px-3 text-right font-bold text-shaan-maroon">10,000</td><td class="py-2.5 px-3 text-right">6,000</td><td class="py-2.5 px-3 text-right">4,000</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="bg-shaan-ivory rounded-2xl p-4 border border-shaan-gold/70">
+              <h3 class="font-cinzel text-sm font-extrabold text-shaan-maroon mb-2.5">
+                2. Ad Making PR Points Reference
+              </h3>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-gray-800">
+                <li class="flex justify-between"><span>Ad Uploaded:</span> <strong class="text-emerald-800">+300 PR Pts</strong></li>
+                <li class="flex justify-between"><span>1st Position:</span> <strong class="text-shaan-maroon">+1,000 PR Pts</strong></li>
+                <li class="flex justify-between"><span>2nd Position:</span> <strong>+750 PR Pts</strong></li>
+                <li class="flex justify-between"><span>3rd Position:</span> <strong>+500 PR Pts</strong></li>
+              </ul>
+            </div>
+
+            <div class="bg-shaan-ivory rounded-2xl p-4 border border-shaan-gold/70">
+              <h3 class="font-cinzel text-sm font-extrabold text-shaan-maroon mb-2.5">
+                3. Online PR Follower Milestones
+              </h3>
+              <div class="grid grid-cols-2 gap-1.5 text-xs sm:text-sm text-gray-800">
+                <div class="bg-white px-3 py-1.5 rounded-lg flex justify-between"><span>50 Followers</span> <strong>300</strong></div>
+                <div class="bg-white px-3 py-1.5 rounded-lg flex justify-between"><span>100 Followers</span> <strong>750</strong></div>
+                <div class="bg-white px-3 py-1.5 rounded-lg flex justify-between"><span>200 Followers</span> <strong>1,000</strong></div>
+                <div class="bg-white px-3 py-1.5 rounded-lg flex justify-between"><span>300 Followers</span> <strong>1,350</strong></div>
+                <div class="col-span-2 bg-white px-3 py-1.5 rounded-lg flex justify-between border border-shaan-gold/60">
+                  <span>350+ Followers</span> <strong class="text-shaan-maroon">1,800 PR Pts</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-cinzel text-base sm:text-lg font-extrabold text-red-900 mb-3">
+              4. Negative Marking Table
+            </h3>
+            <div class="overflow-x-auto rounded-2xl border border-red-300">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-red-900 text-white font-cinzel uppercase tracking-wider">
+                    <th class="py-3 px-4">Reason</th>
+                    <th class="py-3 px-4 text-right">Points</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-red-100 bg-red-50/50">
+                  <tr><td class="py-2.5 px-4 font-semibold">Non-Participation on Registration</td><td class="py-2.5 px-4 text-right font-extrabold text-red-700">-1,000</td></tr>
+                  <tr><td class="py-2.5 px-4 font-semibold">Non-Cooperation with the Core Committee</td><td class="py-2.5 px-4 text-right font-extrabold text-red-700">-500</td></tr>
+                  <tr><td class="py-2.5 px-4 font-semibold">Use of Inappropriate or Abusive Language</td><td class="py-2.5 px-4 text-right font-extrabold text-red-700">-200 each</td></tr>
+                  <tr><td class="py-2.5 px-4 font-semibold">Not Adhering to the Rules</td><td class="py-2.5 px-4 text-right font-extrabold text-red-700">-100 each</td></tr>
+                  <tr><td class="py-2.5 px-4 font-semibold">Non-Participant</td><td class="py-2.5 px-4 text-right font-extrabold text-red-700">-100</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VIEW 3: EVENT SCHEDULE (DEC 21, 22 & 23, 2026)                    -->
+      <!-- ================================================================= -->
+      <section id="view-schedule" class="app-view hidden bg-white rounded-3xl shadow-xl border-2 border-shaan-gold/80 overflow-hidden">
+        <div class="bg-gradient-to-r from-shaan-obsidian via-shaan-maroon to-shaan-obsidian px-6 py-7 text-center text-white border-b-4 border-shaan-gold">
+          <h2 class="font-cinzel text-2xl sm:text-3xl font-extrabold text-shaan-goldBright tracking-wider">
+            Event Schedule — SHAAN '26
+          </h2>
+          <p class="text-xs sm:text-sm text-shaan-goldPale/85 mt-1">
+            21st, 22nd &amp; 23rd December 2026 | H.R. College of Commerce &amp; Economics
+          </p>
+        </div>
+
+        <div class="p-5 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-5 text-xs sm:text-sm">
+          <div class="bg-shaan-ivory rounded-2xl p-5 border-2 border-shaan-gold/75 space-y-2.5">
+            <div class="font-cinzel font-extrabold text-shaan-maroon border-b border-shaan-gold/45 pb-2">
+              DAY 1 • 21ST DECEMBER
+            </div>
+            <ul class="space-y-2">
+              <li class="text-gray-500 italic">• Inauguration Ceremony</li>
+              <li>• <strong>Munafe Ji Mehfil</strong> <span class="text-gray-600">(Business Event)</span></li>
+              <li>• <strong>Rang Ji Riwaayat</strong> <span class="text-gray-600">(Matki Painting)</span></li>
+              <li>• <strong>Soch Ji Takraar</strong> <span class="text-gray-600">(Debate)</span></li>
+              <li>• <strong>Gum Thiyal Khazaano</strong> <span class="text-gray-600">(Treasure Hunt)</span></li>
+            </ul>
+          </div>
+
+          <div class="bg-shaan-ivory rounded-2xl p-5 border-2 border-shaan-gold/75 space-y-2.5">
+            <div class="font-cinzel font-extrabold text-shaan-maroon border-b border-shaan-gold/45 pb-2">
+              DAY 2 • 22ND DECEMBER
+            </div>
+            <ul class="space-y-2">
+              <li>• <strong>Taqat Jo Muqablo</strong> <span class="text-gray-600">(Tug of War)</span></li>
+              <li>• <strong>Shikaar-E-Jeet</strong> <span class="text-gray-600">(Dog and the Bone)</span></li>
+              <li>• <strong>Daur-E-Sindh</strong> <span class="text-gray-600">(Relay Race)</span></li>
+              <li>• <strong>Shaan Victory Cup</strong> <span class="text-gray-600">(Football)</span></li>
+            </ul>
+          </div>
+
+          <div class="bg-shaan-ivory rounded-2xl p-5 border-2 border-shaan-gold/75 space-y-2.5">
+            <div class="font-cinzel font-extrabold text-shaan-maroon border-b border-shaan-gold/45 pb-2">
+              DAY 3 • 23RD DECEMBER
+            </div>
+            <ul class="space-y-2">
+              <li>• <strong>Mehfil-E-Shaan</strong> <span class="text-gray-600">(Shayari)</span></li>
+              <li>• <strong>Hunar Ji Pechan</strong> <span class="text-gray-600">(Dance &amp; Drama)</span></li>
+              <li>• <strong>Darbar-E-Shaan</strong> <span class="text-gray-600">(Fashion Show)</span></li>
+              <li class="text-gray-500 italic">• Bhajan Jamming</li>
+              <li class="text-gray-500 italic">• Closing Ceremony</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VIEW 4: RULES, SECURITY & RESTRICTED ITEMS                        -->
+      <!-- ================================================================= -->
+      <section id="view-rules" class="app-view hidden bg-white rounded-3xl shadow-xl border-2 border-shaan-gold/80 overflow-hidden">
+        <div class="bg-gradient-to-r from-shaan-obsidian via-shaan-maroon to-shaan-obsidian px-6 py-7 text-center text-white border-b-4 border-shaan-gold">
+          <h2 class="font-cinzel text-2xl sm:text-3xl font-extrabold text-shaan-goldBright tracking-wider">
+            Rules, Security &amp; Restricted Items
+          </h2>
+          <p class="text-xs sm:text-sm text-shaan-goldPale/85 mt-1">
+            Official Code of Conduct &amp; Campus Security Guidelines — SHAAN '26
+          </p>
+        </div>
+
+        <div class="p-5 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm">
+          <div class="bg-shaan-ivory rounded-2xl p-5 border border-shaan-gold/70 space-y-2">
+            <h3 class="font-cinzel font-extrabold text-shaan-maroon text-base">General Guidelines</h3>
+            <ul class="list-disc pl-4 space-y-1.5 text-gray-800">
+              <li><strong>The college name must NOT be revealed</strong> under any circumstances; doing so leads to negative marking or disqualification.</li>
+              <li>Plagiarism, cheating, or use of unfair means will lead to direct disqualification.</li>
+              <li>Misbehaviour with the Organising Committee leads to immediate disciplinary consequences.</li>
+              <li>Any kind of obscenity, vulgarity, or profanity will not be entertained.</li>
+              <li>The Judges' and Core Committee's decision is final and binding.</li>
+            </ul>
+          </div>
+
+          <div class="bg-shaan-ivory rounded-2xl p-5 border border-shaan-gold/70 space-y-2">
+            <h3 class="font-cinzel font-extrabold text-shaan-maroon text-base">Contingent Rules</h3>
+            <ul class="list-disc pl-4 space-y-1.5 text-gray-800">
+              <li>Each Contingent is to be represented by <strong>1 CL and 1 ACL</strong>.</li>
+              <li>The CL or ACL must report at the registration desk <strong>at least 1 hour prior</strong> to the event and remain present throughout.</li>
+              <li>All participants must carry valid <strong>current-year College ID and Government ID</strong>.</li>
+              <li>Participants must register using only their allotted Contingent Code (CC).</li>
+              <li>The OC will not be responsible for schedule clashes across events.</li>
+            </ul>
+          </div>
+
+          <div class="bg-shaan-ivory rounded-2xl p-5 border border-shaan-gold/70 space-y-2">
+            <h3 class="font-cinzel font-extrabold text-shaan-maroon text-base">Security Guidelines</h3>
+            <ul class="list-disc pl-4 space-y-1.5 text-gray-800">
+              <li>Campus entry is granted only with valid College ID and Government-approved ID.</li>
+              <li>All participants will undergo frisking at entry and may be frisked at any point by Security.</li>
+              <li>Only props mentioned in the submitted prop list are permitted.</li>
+              <li>Cost of any damage to college/fest property will be borne by the responsible participant.</li>
+              <li>The OC is not responsible for loss or theft of personal valuables.</li>
+            </ul>
+          </div>
+
+          <div class="bg-red-50/85 rounded-2xl p-5 border border-red-300 space-y-2">
+            <h3 class="font-cinzel font-extrabold text-red-900 text-base">List of Restricted Items</h3>
+            <ul class="list-disc pl-4 space-y-1.5 text-red-950">
+              <li>Sharp objects: knives, blades, cutters, nail filers, pins, staplers, Swiss scissors.</li>
+              <li>Matchboxes, lighters, cigarettes, vapes, alcoholic beverages, drugs, crackers.</li>
+              <li>Metal scales/rulers, thick chains, lasers, spray paints, ropes, weapons, and outside food.</li>
+              <li>Any article deemed injurious or harmful is liable to confiscation by the OC.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VIEW 5: ABOUT US (PRINCIPAL'S DESK, H.R. COLLEGE, SHAAN & THEME)  -->
+      <!-- ================================================================= -->
+      <section id="view-about" class="app-view hidden bg-white rounded-3xl shadow-xl border-2 border-shaan-gold/80 overflow-hidden">
+        <div class="bg-gradient-to-r from-shaan-obsidian via-shaan-maroon to-shaan-obsidian px-6 py-7 text-center text-white border-b-4 border-shaan-gold">
+          <h2 class="font-cinzel text-2xl sm:text-3xl font-extrabold text-shaan-goldBright tracking-wider">
+            About Us — SHAAN '26
+          </h2>
+          <p class="text-xs sm:text-sm text-shaan-goldPale/85 mt-1">
+            Principal's Desk, H.R. College Heritage, Sindhi Society &amp; Shaan-E-Utsav Theme
+          </p>
+        </div>
+
+        <div class="p-5 sm:p-8 space-y-6">
+          <div class="bg-shaan-ivory rounded-2xl p-5 sm:p-6 border-2 border-shaan-gold/75">
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5">
+              <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-shaan-maroon border-2 border-shaan-gold flex flex-col items-center justify-center text-shaan-goldBright shrink-0 shadow-md">
+                <span class="font-cinzel text-xs font-extrabold tracking-wider">PRINCIPAL'S</span>
+                <span class="font-cinzel text-xs font-extrabold tracking-wider">DESK</span>
+                <span class="text-[10px] text-shaan-goldPale/85 mt-1">H.R. College</span>
+              </div>
+              <div class="space-y-2.5 text-center sm:text-left">
+                <span class="inline-block px-3 py-0.5 rounded-full bg-shaan-maroon text-shaan-goldBright text-[10px] font-bold uppercase tracking-widest">
+                  Principal's Desk • 5th Edition
+                </span>
+                <h3 class="font-cinzel text-lg sm:text-xl font-extrabold text-shaan-ink">
+                  Message from the Principal — SHAAN '26
+                </h3>
+                <p class="text-xs sm:text-sm text-gray-800 leading-relaxed">
+                  "H.R. College is extremely delighted to host the <strong>5th Edition</strong> of its Sindhi Inter-Collegiate Festival <strong>'SHAAN'</strong> on the <strong>21st, 22nd and 23rd of December, 2026</strong>. Students from a wide range of colleges will be invited to participate in this event to display their skills in the fields of Fine Arts, Performing Arts, Management, Informals &amp; Gaming."
+                </p>
+                <p class="text-xs sm:text-sm text-gray-800 leading-relaxed">
+                  "The festival provides a platform for students to explore their talents and go beyond the average. In the ultimate race for glory, a festival of this calibre injects a sense of confidence and provides the students with all-round development. I am certain that this festival will be a great success and will enthral you all. I wish Shaan great success this year and for years to come, and I look forward to many such events in the future."
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-shaan-gold/70 space-y-2">
+            <span class="inline-block px-3 py-0.5 rounded-full bg-shaan-gold/25 text-shaan-maroon text-[10px] font-extrabold uppercase tracking-widest">
+              NAAC 'A' Accredited • HSNC University, Mumbai
+            </span>
+            <h3 class="font-cinzel text-lg font-extrabold text-shaan-maroon">
+              About H.R. College of Commerce &amp; Economics
+            </h3>
+            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">
+              Hassaram Rijhumal College of Commerce and Economics, or H.R. College, is a co-educational institute in Churchgate, Mumbai, affiliated with <strong>HSNC University</strong>. Known for its academic programs in commerce and related fields, vibrant co-curricular activities, and industry linkages, H.R. College was the <strong>first in Maharashtra to receive an 'A' grade from NAAC</strong> and is highly ranked for teaching excellence and leadership potential.
+            </p>
+          </div>
+
+          <div class="bg-shaan-ivory/85 rounded-2xl p-5 sm:p-6 border border-shaan-gold/70 space-y-2">
+            <span class="inline-block px-3 py-0.5 rounded-full bg-shaan-maroon text-shaan-goldBright text-[10px] font-bold uppercase tracking-widest">
+              Sindhi Heritage and Artistic Abilities Nurtured
+            </span>
+            <h3 class="font-cinzel text-lg font-extrabold text-shaan-maroon">
+              About SHAAN '26 &amp; Sindhi Society
+            </h3>
+            <p class="text-xs sm:text-sm text-gray-800 leading-relaxed">
+              In continuation of our efforts to promote peace and harmony and celebrate Sindhi culture, the <strong>Sindhi Society of H.R. College</strong> presents the <strong>5th Edition</strong> of its Annual Intercollegiate Sindhi Cultural Festival, <strong>SHAAN '26</strong>. Featuring Dance, Drama, Music, Fine Arts, Sports, and Business Events across 15+ events with participation from 12+ Sindhi colleges across Mumbai, Shaan is one of India's fastest-growing Sindhi cultural festivals.
+            </p>
+          </div>
+
+          <div class="bg-gradient-to-br from-shaan-maroon to-shaan-deep text-shaan-ivory rounded-2xl p-5 sm:p-6 border-2 border-shaan-gold space-y-2">
+            <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-shaan-goldBright">
+              Festival Theme • Shaan 5.0
+            </div>
+            <h3 class="font-cinzel text-lg sm:text-xl font-extrabold text-white">
+              Shaan-E-Utsav — Where Every Celebration Becomes a Wedding Story
+            </h3>
+            <p class="text-xs sm:text-sm text-shaan-goldPale/90 leading-relaxed">
+              Shaan-e-Utsav is a grand celebration inspired by the vibrant traditions, rituals, and festivities of a Sindhi wedding. Transforming Shaan into one magnificent wedding venue, each Contingent (CC) represents a unique wedding function, while competitions take the form of exciting rasams, playful challenges, and festive celebrations.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VIEW 6: CONTACT US                                                -->
+      <!-- ================================================================= -->
+      <section id="view-contact" class="app-view hidden bg-white rounded-3xl shadow-xl border-2 border-shaan-gold/80 overflow-hidden">
+        <div class="bg-gradient-to-r from-shaan-obsidian via-shaan-maroon to-shaan-obsidian px-6 py-7 text-center text-white border-b-4 border-shaan-gold">
+          <h2 class="font-cinzel text-2xl sm:text-3xl font-extrabold text-shaan-goldBright tracking-wider">
+            Contact Us — SHAAN '26
+          </h2>
+          <p class="text-xs sm:text-sm text-shaan-goldPale/85 mt-1">
+            Organising Committee &amp; Official Support Channels
+          </p>
+        </div>
+
+        <div class="p-5 sm:p-8 space-y-6 text-xs sm:text-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-shaan-ivory p-4 rounded-2xl border border-shaan-gold/75 text-center space-y-1">
+              <div class="text-[10px] font-bold uppercase tracking-widest text-shaan-maroon">Technical Head</div>
+              <div class="font-cinzel font-extrabold text-base text-shaan-ink">Sahil Duseja</div>
+              <a href="tel:+919503995990" class="inline-block font-bold text-shaan-maroon hover:underline pt-1">+91 95039 95990</a>
+            </div>
+            <div class="bg-shaan-ivory p-4 rounded-2xl border border-shaan-gold/75 text-center space-y-1">
+              <div class="text-[10px] font-bold uppercase tracking-widest text-shaan-maroon">Core Committee</div>
+              <div class="font-cinzel font-extrabold text-base text-shaan-ink">Mansi Karla </div>
+              <a href="tel:+918104388307" class="inline-block font-bold text-shaan-maroon hover:underline pt-1">+91 81043 88307</a>
+            </div>
+            <div class="bg-shaan-ivory p-4 rounded-2xl border border-shaan-gold/75 text-center space-y-1">
+              <div class="text-[10px] font-bold uppercase tracking-widest text-shaan-maroon">Core Committee</div>
+              <div class="font-cinzel font-extrabold text-base text-shaan-ink">Nidhi Hinduja</div>
+              <a href="tel:+917058076640" class="inline-block font-bold text-shaan-maroon hover:underline pt-1">+91 70580 76640</a>
+            </div>
+          </div>
+
+          <div class="bg-shaan-ivory/85 p-5 rounded-2xl border border-shaan-gold/75 space-y-3">
+            <h3 class="font-cinzel font-extrabold text-shaan-maroon text-base">
+              Official Email &amp; Instagram Handles
+            </h3>
+            <p class="text-gray-700 leading-relaxed">
+              For contingent queries, technical difficulties, or backup submissions, connect with us directly:
+            </p>
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="mailto:connect.sindhisociety.hrc@gmail.com" class="px-4 py-2 rounded-xl bg-shaan-maroon text-shaan-goldBright font-mono font-bold text-xs sm:text-sm shadow-xs">
+                connect.sindhisociety.hrc@gmail.com
+              </a>
+              <span class="px-3 py-2 rounded-xl bg-white border border-shaan-gold/65 font-bold text-shaan-ink text-xs">
+                @shaan.hrc &nbsp;|&nbsp; @sindhisociety.hrc
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 5. ROYAL MAROON & GOLD FOOTER                                         -->
+  <!-- ===================================================================== -->
+  <footer class="bg-gradient-to-b from-shaan-maroon to-shaan-obsidian text-shaan-ivory border-t-4 border-shaan-gold mt-12">
+    <div class="max-w-6xl mx-auto px-5 py-9">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7 text-xs">
+        <div class="space-y-1.5">
+          <div class="font-decorative text-lg font-bold text-shaan-goldBright">SHAAN '26 — SHAAN-E-UTSAV</div>
+          <div class="text-shaan-goldPale font-semibold">The 5th Edition • 21, 22 &amp; 23 December 2026</div>
+          <p class="text-shaan-goldPale/85 leading-relaxed pt-1">
+            Organised by H.R. College of Commerce &amp; Economics, Mumbai | Sindhi Society
+          </p>
+        </div>
+
+        <div class="bg-shaan-obsidian/70 p-4 rounded-2xl border border-shaan-gold/40 space-y-1.5">
+          <div class="font-bold uppercase tracking-widest text-shaan-goldBright text-[11px]">Technical Head &amp; Core Contacts</div>
+          <div class="flex justify-between">
+            <span>Sahil Duseja (Senior Advisor/Technical Head):</span>
+            <br>
+            <span></span>
+            <a href="tel:+919503995990" class="text-shaan-goldBright font-bold hover:underline">+91 95039 95990</a>
+          </div>
+          <div class="flex justify-between">
+            <span>Mansi Karla (Director):</span>
+            <a href="tel:+918104388307" class="text-shaan-goldBright font-bold hover:underline">+91 81043 88307</a>
+          </div>
+          <div class="flex justify-between">
+            <span>Nidhi Hinduja (Coordintor):</span>
+            <a href="tel:+917058076640" class="text-shaan-goldBright font-bold hover:underline">+91 70580 76640</a>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="font-bold uppercase tracking-widest text-shaan-goldBright text-[11px]">Official Socials &amp; Support</div>
+          <p>
+            Instagram:
+            <a href="https://instagram.com/shaan.hrc" target="_blank" rel="noopener noreferrer" class="text-shaan-goldBright font-bold hover:underline">@shaan.hrc</a>
+            &nbsp;|&nbsp;
+            <a href="https://instagram.com/sindhisociety.hrc" target="_blank" rel="noopener noreferrer" class="text-shaan-goldBright font-bold hover:underline">@sindhisociety.hrc</a>
+          </p>
+          <p>
+            Support Email:
+            <a href="mailto:connect.sindhisociety.hrc@gmail.com" class="font-mono text-shaan-goldBright underline font-semibold">
+              connect.sindhisociety.hrc@gmail.com
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="ajrak-border-strip"></div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 6. MODALS: SUBMISSION CONFIRMATION & DEADLINE ATTENTION -->
+  <!-- ===================================================================== -->
+  <!-- Confirmation Modal (Confidential — Zero Public Sheets/Excel Exposed) -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-shaan-obsidian/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full border-2 border-shaan-gold overflow-hidden shadow-2xl anim-fade-in">
+      <div class="bg-shaan-maroon p-6 text-center text-white border-b-2 border-shaan-gold">
+        <div class="w-12 h-12 mx-auto rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center text-emerald-300 text-xl font-bold mb-2">
+          ✓
+        </div>
+        <h3 id="confirmTitle" class="font-cinzel text-xl font-extrabold text-shaan-goldBright">Submission Sent</h3>
+        <p class="text-xs text-shaan-goldPale/85 mt-1">Keep this reference ID. Contact the admin team if your submission is not confirmed.</p>
+      </div>
+      <div class="p-6 space-y-4 text-xs sm:text-sm">
+        <div class="bg-shaan-ivory p-3.5 rounded-2xl border border-shaan-gold/70 text-center">
+          <div class="text-[10px] font-bold uppercase tracking-widest text-shaan-maroon">Reference ID</div>
+          <div id="confirmRef" class="font-cinzel text-lg font-extrabold text-shaan-ink mt-0.5">SHN26-0000</div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex justify-between gap-2"><span class="text-gray-500">Event / Sheet:</span> <strong id="confirmEvent" class="text-shaan-maroon text-right">—</strong></div>
+          <div class="flex justify-between gap-2"><span class="text-gray-500">Entry Code:</span> <strong id="confirmCode">—</strong></div>
+          <div class="flex justify-between gap-2"><span class="text-gray-500">Summary:</span> <strong id="confirmSummary" class="text-right">—</strong></div>
+        </div>
+        <button
+          type="button"
+          id="registerAnotherBtn"
+          class="w-full py-3.5 px-4 rounded-xl bg-shaan-maroon hover:bg-shaan-deep text-shaan-goldBright font-cinzel font-bold text-xs uppercase tracking-wider shadow cursor-pointer"
+        >
+          Register Another Event (Keep CL Details)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-shaan-obsidian text-shaan-goldBright border border-shaan-gold shadow-2xl text-xs sm:text-sm font-semibold">
+    <span id="toastText">Notification</span>
+  </div>
+
+  <!-- Frosted-Glass ATTENTION Deadline Notice Modal (Auto-shown after 14th Dec 2026, 11:59 PM IST) -->
+  <div id="attentionDeadlineModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="relative w-full max-w-md rounded-2xl border border-white/25 bg-gradient-to-b from-zinc-700/80 via-zinc-800/85 to-indigo-950/85 backdrop-blur-xl px-6 py-7 text-center text-white shadow-2xl anim-fade-in">
+      <button
+        type="button"
+        id="closeAttentionXBtn"
+        aria-label="Close Notice"
+        class="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-full text-white/85 hover:text-white hover:bg-white/10 text-2xl font-light transition cursor-pointer"
+      >
+        &times;
+      </button>
+
+      <h3 class="font-serif text-3xl sm:text-4xl font-bold tracking-[0.14em] text-white uppercase">
+        ATTENTION
+      </h3>
+
+      <p class="mt-4 text-sm sm:text-base font-medium tracking-wide text-zinc-100 uppercase leading-relaxed">
+        REGISTRATION NOTICE FOR<br />
+        <strong class="font-extrabold text-white text-base sm:text-lg">SHAAN '26 &mdash; SHAAN-E-UTSAV</strong>
+      </p>
+
+      <p class="mt-5 text-sm sm:text-base font-extrabold text-red-500 tracking-wide leading-snug">
+        REGISTRATION DEADLINE: 11:59 PM<br />&ndash; 14th December, 2026
+      </p>
+
+      <p class="mt-5 text-xs sm:text-sm font-bold tracking-wider text-zinc-100 uppercase leading-relaxed">
+        THE REGISTRATION DEADLINE OF 14TH DECEMBER 2026 HAS PASSED. PLEASE CONTACT THE ADMIN TEAM OR POC'S FOR ANY QUERIES.
+      </p>
+
+      <button
+        type="button"
+        id="attentionUnderstandBtn"
+        class="mt-7 w-full py-3.5 px-6 bg-black hover:bg-zinc-950 text-white font-sans font-semibold text-sm sm:text-base tracking-wide border border-white/80 transition cursor-pointer"
+      >
+        I Understand
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 7. JAVASCRIPT APPLICATION LOGIC                                       -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // ADMIN GOOGLE APPS SCRIPT WEB APP URL:
+    // Paste your deployed Web App URL inside the quotes below so registrations
+    // & media uploads are recorded in Google Sheets.
+    // =========================================================================
+    const APPS_SCRIPT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwU7ZnidNiHkOTiRfbPI9ltSX5ll5XTbYaZR8MQS6AKeSjZqUqxDRXeFlP2IEI_sl4q/exec";
+    if (!APPS_SCRIPT_WEBHOOK_URL) {
+      document.getElementById("backendSetupNotice").classList.remove("hidden");
+    }
+
+    // Authentic Default Crests (H.R. College, HSNC University, Sindhi Society, SHAAN '26)
+    const DEFAULT_CRESTS = {
+      hr: "./IMG_2078.PNG",
+      hsnc: "./IMG_2076.PNG",
+      sindhi: "./IMG_2074.PNG",
+      shaan: "./IMG_1600.JPG.jpeg"
+    };
+    document.getElementById("crest-hr").src = DEFAULT_CRESTS.hr;
+    document.getElementById("crest-hsnc").src = DEFAULT_CRESTS.hsnc;
+    document.getElementById("crest-sindhi").src = DEFAULT_CRESTS.sindhi;
+    document.getElementById("crest-shaan").src = DEFAULT_CRESTS.shaan;
+
+    // Complete Event Catalog (11 Competitive Events — Exact Min/Max & Brochure Rules)
+    const EVENTS_CATALOG = {
+      "Literary & Business Arts": [
+        {
+          name: "Munafe Ji Mehfil",
+          sheetBase: "Munafe Jii Mehfil",
+          label: "Munafe Ji Mehfil — Business Event",
+          day: "Day 1",
+          dayLabel: "Day 1 • 21st December 2026",
+          min: 2,
+          max: 3,
+          rules: "Formal dresscode. 10 mins pitch + 5 mins Q&A. Prototype mandatory. Sindhi language must be majorly used (limited English/Hindi). Upload PPT before 15th Dec and carry backup on Pendrive.",
+          specialAlert: ""
+        },
+        {
+          name: "Soch Ji Takraar",
+          sheetBase: "Soch Ji Takraar",
+          label: "Soch Ji Takraar — Debate",
+          day: "Day 1",
+          dayLabel: "Day 1 • 21st December 2026",
+          min: 1,
+          max: 2,
+          rules: "Formal dresscode. Debate topic & format announced on event day. Sindhi language must be majorly used (limited English/Hindi allowed).",
+          specialAlert: ""
+        },
+        {
+          name: "Mehfil-E-Shaan",
+          sheetBase: "Mehfil-E-Shaan",
+          label: "Mehfil-E-Shaan — Shayari",
+          day: "Day 3",
+          dayLabel: "Day 3 • 23rd December 2026",
+          min: 2,
+          max: 3,
+          rules: "Group poetry/shayari (3–5 mins). Max 1 min Bollywood song permitted; rest must be Sindhi. Submit lyrics/audio tracks by 15th Dec.",
+          specialAlert: ""
+        }
+      ],
+      "Fine Arts": [
+        {
+          name: "Rang Ji Riwaayat",
+          sheetBase: "Rang Ji Riwaayat",
+          label: "Rang Ji Riwaayat — Matki Painting",
+          day: "Day 1",
+          dayLabel: "Day 1 • 21st December 2026",
+          min: 1,
+          max: 1,
+          rules: "Solo event (1 participant). OC provides base Matki; bring own paints/brushes. Freehand only—stencils, reference material, and electronic devices strictly prohibited.",
+          specialAlert: ""
+        }
+      ],
+      "Performing Arts": [
+        {
+          name: "Hunar Ji Pechan",
+          sheetBase: "Hunar Jii Pechan",
+          label: "Hunar Ji Pechan — Dance & Drama",
+          day: "Day 3",
+          dayLabel: "Day 3 • 23rd December 2026",
+          min: 6,
+          max: 10,
+          rules: "50% Drama + 50% Dance (6–8 mins). Sindhi cultural attire mandatory. Max 1 min Bollywood song; rest Sindhi. Submit MP4 video (with Dance+Drama backdrop) & prop list by 15th Dec.",
+          specialAlert: "Deadline Alert: Upload MP4 video (with Dance+Drama backdrop) in the portal below by 15th Dec 2026."
+        },
+        {
+          name: "Darbar-E-Shaan",
+          sheetBase: "Darbar-E-Shaan",
+          label: "Darbar-E-Shaan — Fashion Show",
+          day: "Day 3",
+          dayLabel: "Day 3 • 23rd December 2026",
+          min: 6,
+          max: 10,
+          rules: "Royal Shahi Couture & Sindhi Wedding heritage (6–8 mins). Max 1 min Bollywood song; rest Sindhi. Submit MP3/MP4 track & prop list by 15th Dec.",
+          specialAlert: "Deadline Alert: Upload MP3/MP4 track in the portal below by 15th Dec 2026."
+        }
+      ],
+      "Sports & Informals": [
+        {
+          name: "Gum Thiyal Khazaano",
+          sheetBase: "Gum Thiyal Khazaano",
+          label: "Gum Thiyal Khazaano — Treasure Hunt",
+          day: "Day 1",
+          dayLabel: "Day 1 • 21st December 2026",
+          min: 2,
+          max: 3,
+          rules: "Solve clues in sequence without disturbing college property. Mobile phones or external assistance strictly prohibited.",
+          specialAlert: ""
+        },
+        {
+          name: "Taqat Jo Muqablo",
+          sheetBase: "Taqat Jo Muqablo",
+          label: "Taqat Jo Muqablo — Tug of War",
+          day: "Day 2",
+          dayLabel: "Day 2 • 22nd December 2026",
+          min: 1,
+          max: 8,
+          rules: "Maximum total team weight: 800 kgs. Proper sports footwear compulsory.",
+          specialAlert: "COMPULSORY RULE: At least 1 Girl participant is MANDATORY in every team!",
+          girlSlots: 1
+        },
+        {
+          name: "Shikaar-E-Jeet",
+          sheetBase: "Shikaar-E-Jeet",
+          label: "Shikaar-E-Jeet — Dog and the Bone",
+          day: "Day 2",
+          dayLabel: "Day 2 • 22nd December 2026",
+          min: 6,
+          max: 10,
+          rules: "Agility & reflex challenge. Players run only when their number is called, grab the bone, and return without getting tagged.",
+          specialAlert: ""
+        },
+        {
+          name: "Daur-E-Sindh",
+          sheetBase: "Daur-E-Sindh",
+          label: "Daur-E-Sindh — Relay Race",
+          day: "Day 2",
+          dayLabel: "Day 2 • 22nd December 2026",
+          min: 4,
+          max: 4,
+          rules: "Exactly 4 runners. Pass the baton and stay in designated lanes without blocking other contingents.",
+          specialAlert: ""
+        },
+        {
+          name: "Shaan Victory Cup",
+          sheetBase: "Shaan Victory Cup",
+          label: "Shaan Victory Cup — Football",
+          day: "Day 2",
+          dayLabel: "Day 2 • 22nd December 2026",
+          min: 7,
+          max: 9,
+          rules: "6 outfield players + 1 goalkeeper (+ 2 mandatory substitutes). 20 minutes per round.",
+          specialAlert: "COMPULSORY RULE: Minimum 2 Girls are MANDATORY in each team!",
+          girlSlots: 2
+        }
+      ]
+    };
+
+    let currentRegMode = "cc";
+    let selectedEventObj = null;
+
+    // -------------------------------------------------------------------------
+    // 1. LUXURY PRELOADER: GOLDEN DUST + 2.2s AUTO-EXIT + SKIP BUTTON
+    // -------------------------------------------------------------------------
+    (function initPreloader() {
+      const overlay = document.getElementById("preloaderOverlay");
+      const canvas = document.getElementById("goldDustCanvas");
+      const ctx = canvas.getContext("2d");
+      let animId;
+      const particles = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      for (let i = 0; i < 45; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.9 + 0.6,
+          vy: -(Math.random() * 0.48 + 0.16),
+          vx: (Math.random() - 0.5) * 0.25,
+          alpha: Math.random() * 0.65 + 0.2
+        });
+      }
+
+      function renderDust() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) p.y = canvas.height + 10;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(236, 196, 110, ${p.alpha})`;
+          ctx.fill();
+        }
+        animId = requestAnimationFrame(renderDust);
+      }
+      renderDust();
+
+      function exitPreloader() {
+        overlay.classList.add("preloader-exit");
+        setTimeout(() => {
+          cancelAnimationFrame(animId);
+          overlay.style.display = "none";
+          showAttentionNotice();
+        }, 810);
+      }
+
+      const timer = setTimeout(exitPreloader, 2200);
+      document.getElementById("skipPreloaderBtn").addEventListener("click", () => {
+        clearTimeout(timer);
+        exitPreloader();
+      });
+    })();
+
+    // -------------------------------------------------------------------------
+    // DEADLINE ATTENTION MODAL & PERSISTENT LATE-ENTRY NOTICE (IST TIMESTAMPS)
+    // -------------------------------------------------------------------------
+    function showAttentionNotice() {
+      const now = new Date();
+      // Deadline: 14th December 2026, 11:59:59 PM IST (+05:30)
+      const deadlinePrimary = new Date("2026-12-14T23:59:59+05:30");
+      // Silent Final Cutoff: 24th December 2026, 12:00:00 AM IST (+05:30)
+      const cutoffFinal = new Date("2026-12-24T00:00:00+05:30");
+
+      const modal = document.getElementById("attentionDeadlineModal");
+      const lateBanner = document.getElementById("lateRegistrationBanner");
+      const lateBannerText = document.getElementById("lateRegistrationBannerText");
+
+      if (now > deadlinePrimary && now < cutoffFinal) {
+        lateBannerText.textContent = "ATTENTION — THE REGISTRATION DEADLINE OF 14TH DECEMBER 2026 HAS PASSED. PLEASE CONTACT THE ADMIN TEAM OR POC'S FOR ANY QUERIES.";
+        lateBanner.classList.remove("hidden");
+        modal.classList.remove("hidden");
+      }
+    }
+
+    function closeAttentionModal() {
+      document.getElementById("attentionDeadlineModal").classList.add("hidden");
+    }
+
+    document.getElementById("closeAttentionXBtn").addEventListener("click", closeAttentionModal);
+    document.getElementById("attentionUnderstandBtn").addEventListener("click", closeAttentionModal);
+
+    // -------------------------------------------------------------------------
+    // 3. TOP-LEFT HAMBURGER DRAWER & VIEW NAVIGATION
+    // -------------------------------------------------------------------------
+    const drawerOverlay = document.getElementById("drawerOverlay");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const drawerPanel = document.getElementById("drawerPanel");
+
+    function openDrawer() {
+      drawerOverlay.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        drawerBackdrop.classList.remove("opacity-0");
+        drawerPanel.classList.remove("-translate-x-full");
+      });
+    }
+
+    function closeDrawer() {
+      drawerBackdrop.classList.add("opacity-0");
+      drawerPanel.classList.add("-translate-x-full");
+      setTimeout(() => drawerOverlay.classList.add("hidden"), 290);
+    }
+
+    document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
+
+    function highlightDrawerNav(activeKey) {
+      document.querySelectorAll(".drawer-item").forEach((btn) => {
+        const isTarget = btn.getAttribute("data-nav") === activeKey;
+        btn.classList.toggle("bg-shaan-maroon", isTarget);
+        btn.classList.toggle("text-shaan-goldBright", isTarget);
+        btn.classList.toggle("font-bold", isTarget);
+        btn.classList.toggle("text-shaan-ink", !isTarget);
+        btn.classList.toggle("font-semibold", !isTarget);
+      });
+    }
+
+    function switchView(viewName) {
+      document.querySelectorAll(".app-view").forEach((sec) => sec.classList.add("hidden"));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove("hidden");
+      highlightDrawerNav(viewName);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openHomeTab(mode) {
+      switchView("home");
+      setRegMode(mode);
+      highlightDrawerNav(mode);
+    }
+
+    function scrollToMediaSection() {
+      switchView("home");
+      highlightDrawerNav("media");
+      setTimeout(() => {
+        const el = document.getElementById("mediaUploadSection");
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. CC vs PRNC REGISTRATION MODE & DYNAMIC EVENT / PARTICIPANT INPUTS
+    // -------------------------------------------------------------------------
+    function setRegMode(mode) {
+      currentRegMode = mode;
+      const isCC = mode === "cc";
+
+      const pillCC = document.getElementById("pill-cc");
+      const pillPRNC = document.getElementById("pill-prnc");
+
+      pillCC.className = isCC
+        ? "px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-shaan-gold text-shaan-obsidian shadow-sm transition cursor-pointer"
+        : "px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-shaan-goldPale hover:bg-shaan-maroon/70 transition cursor-pointer";
+
+      pillPRNC.className = !isCC
+        ? "px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-shaan-gold text-shaan-obsidian shadow-sm transition cursor-pointer"
+        : "px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-shaan-goldPale hover:bg-shaan-maroon/70 transition cursor-pointer";
+
+      document.getElementById("regModeBadge").textContent = isCC ? "Official Contingent Portal" : "Official PRNC Entry Portal";
+      document.getElementById("regCardTitle").textContent = isCC ? "CC — Contingent Registration Form" : "PRNC — Event Registration Form";
+      document.getElementById("regCardSubtitle").textContent = isCC
+        ? "Register your Contingent squad for Day 1, Day 2 & Day 3 Events"
+        : "Register your PRNC squad for Day 1, Day 2 & Day 3 Events";
+
+      document.getElementById("regLeaderLabel").innerHTML = isCC
+        ? 'Full Name of the CL only <span class="text-red-600">*</span>'
+        : 'Full Name of Team Lead / Participant <span class="text-red-600">*</span>';
+      document.getElementById("regLeaderName").placeholder = isCC
+        ? "Enter Contingent Leader's full name"
+        : "Enter Team Lead's full name";
+
+      document.getElementById("ccCodeFieldWrap").classList.toggle("hidden", !isCC);
+      document.getElementById("prncTagFieldWrap").classList.toggle("hidden", isCC);
+
+      document.getElementById("regNoticeBanner").innerHTML = isCC
+        ? '<strong class="text-shaan-maroon">Strict Contingent Confidentiality:</strong> Do NOT reveal or write your college name anywhere in this form or inside your uploaded ID PDFs. Use only your assigned <strong>Secret CC Code</strong>.'
+        : '<strong class="text-shaan-maroon">PRNC Registration Notice:</strong> Enter your PRNC Team / College tag above and upload combined College ID &amp; Aadhar PDFs for all participating members.';
+
+      document.getElementById("regSubmitBtn").textContent = isCC ? "Register Contingent" : "Register PRNC Entry";
+    }
+
+    const regCategoryEl = document.getElementById("regCategory");
+    const regEventEl = document.getElementById("regEvent");
+    const regTeamSizeEl = document.getElementById("regTeamSize");
+
+    regCategoryEl.addEventListener("change", () => {
+      const cat = regCategoryEl.value;
+      const list = EVENTS_CATALOG[cat] || [];
+      regEventEl.innerHTML = '<option value="" selected disabled>Choose an Event</option>';
+      list.forEach((ev) => {
+        const opt = document.createElement("option");
+        opt.value = ev.name;
+        opt.textContent = `${ev.label} (${ev.day})`;
+        regEventEl.appendChild(opt);
+      });
+      document.getElementById("regEventSection").classList.remove("hidden");
+      document.getElementById("regRuleBanner").classList.add("hidden");
+      document.getElementById("err-regCategory").classList.add("hidden");
+      selectedEventObj = null;
+    });
+
+    regEventEl.addEventListener("change", () => {
+      const cat = regCategoryEl.value;
+      const evName = regEventEl.value;
+      selectedEventObj = (EVENTS_CATALOG[cat] || []).find((e) => e.name === evName) || null;
+      document.getElementById("err-regEvent").classList.add("hidden");
+
+      if (!selectedEventObj) return;
+
+      document.getElementById("ruleDayChip").textContent = selectedEventObj.dayLabel;
+      document.getElementById("ruleSizeChip").textContent =
+        selectedEventObj.min === selectedEventObj.max
+          ? `Exact Team Size: ${selectedEventObj.min}`
+          : `Min: ${selectedEventObj.min} • Max: ${selectedEventObj.max} Participants`;
+      document.getElementById("ruleDetailsText").textContent = selectedEventObj.rules;
+
+      const alertEl = document.getElementById("ruleSpecialAlert");
+      if (selectedEventObj.specialAlert) {
+        alertEl.textContent = selectedEventObj.specialAlert;
+        alertEl.classList.remove("hidden");
+      } else {
+        alertEl.classList.add("hidden");
+      }
+
+      document.getElementById("regRuleBanner").classList.remove("hidden");
+      regTeamSizeEl.min = selectedEventObj.min;
+      regTeamSizeEl.max = selectedEventObj.max;
+      document.getElementById("teamSizeRangeHint").textContent =
+        `Allowed: ${selectedEventObj.min} to ${selectedEventObj.max} participants`;
+
+      if (regTeamSizeEl.value) renderParticipantInputs();
+    });
+
+    function renderParticipantInputs() {
+      const count = parseInt(regTeamSizeEl.value, 10);
+      const box = document.getElementById("participantsBox");
+      const grid = document.getElementById("participantsGrid");
+
+      if (isNaN(count) || count < 1 || count > 20) {
+        box.classList.add("hidden");
+        grid.innerHTML = "";
+        return;
+      }
+
+      document.getElementById("participantsCountBadge").textContent =
+        `${count} Participant${count > 1 ? "s" : ""}`;
+
+      const girlCount = selectedEventObj && selectedEventObj.girlSlots ? selectedEventObj.girlSlots : 0;
+      document.getElementById("participantsSubHint").textContent = girlCount
+        ? `Enter all ${count} names below (first ${girlCount} slot${girlCount > 1 ? "s" : ""} marked for mandatory female participant${girlCount > 1 ? "s" : ""}).`
+        : "Enter each participant's full name in their individual column below (matching your combined ID PDF order).";
+
+      const existing = Array.from(grid.querySelectorAll("input")).map((i) => i.value);
+      grid.innerHTML = "";
+
+      for (let i = 1; i <= count; i++) {
+        const isCompulsoryGirl = i <= girlCount;
+        const wrap = document.createElement("div");
+        wrap.className = "anim-fade-in";
+
+        const lbl = document.createElement("label");
+        lbl.className = "block text-xs font-bold text-shaan-ink mb-1";
+        lbl.innerHTML = isCompulsoryGirl
+          ? `Participant ${i} Full Name <span class="text-red-700 font-extrabold">(Compulsory Girl) *</span>`
+          : `Participant ${i} Full Name <span class="text-red-600">*</span>`;
+
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.required = true;
+        inp.value = existing[i - 1] || "";
+        inp.placeholder = isCompulsoryGirl ? `Girl Participant ${i} Full Name` : `Participant ${i} Full Name`;
+        inp.className = "shaan-input w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-xs sm:text-sm";
+
+        wrap.appendChild(lbl);
+        wrap.appendChild(inp);
+        grid.appendChild(wrap);
+      }
+
+      box.classList.remove("hidden");
+    }
+
+    regTeamSizeEl.addEventListener("input", renderParticipantInputs);
+
+    // -------------------------------------------------------------------------
+    // 5. PDF FILE VALIDATORS (MAX 15MB)
+    // -------------------------------------------------------------------------
+    function bindPdfUpload(inputId, labelId, errId) {
+      const inp = document.getElementById(inputId);
+      const lbl = document.getElementById(labelId);
+      const err = document.getElementById(errId);
+      inp.addEventListener("change", () => {
+        const file = inp.files && inp.files[0];
+        if (!file) {
+          lbl.textContent = "No file chosen";
+          return;
+        }
+        const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+        const withinSize = file.size <= 15 * 1024 * 1024;
+        if (!isPdf || !withinSize) {
+          inp.value = "";
+          lbl.textContent = "Invalid file — PDF under 15MB only";
+          err.classList.remove("hidden");
+          return;
+        }
+        err.classList.add("hidden");
+        lbl.textContent = `✓ ${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
+      });
+    }
+    bindPdfUpload("regCollegePdf", "regCollegePdfLabel", "err-regCollegePdf");
+    bindPdfUpload("regAadharPdf", "regAadharPdfLabel", "err-regAadharPdf");
+
+    // -------------------------------------------------------------------------
+    // 6. STAGE MEDIA & PPT UPLOAD LOGIC (MP4 / MP3 / PPTX)
+    // -------------------------------------------------------------------------
+    document.querySelectorAll('input[name="mediaEntryType"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
+        const isCC = radio.value === "CC";
+        document.getElementById("mediaCcSelectWrap").classList.toggle("hidden", !isCC);
+        document.getElementById("mediaPrncInputWrap").classList.toggle("hidden", isCC);
+      });
+    });
+
+    const mediaEventSelectEl = document.getElementById("mediaEventSelect");
+    const mediaFileInputEl = document.getElementById("mediaFileInput");
+    const mediaRuleAlertEl = document.getElementById("mediaRuleAlert");
+    const mediaRuleAlertTextEl = document.getElementById("mediaRuleAlertText");
+    const mediaFormatBadgeEl = document.getElementById("mediaFormatBadge");
+    const mediaFileStatusEl = document.getElementById("mediaFileStatus");
+
+    const MEDIA_RULES = {
+      "Dance and Drama": {
+        accept: ".mp4,video/mp4",
+        exts: [".mp4"],
+        badge: "MP4 ONLY (MAX 30MB)",
+        notice: "MANDATORY FORMAT: MP4 ONLY — Ensure the video includes your Dance + Drama Backdrop before uploading."
+      },
+      "Fashion Show": {
+        accept: ".mp3,.mp4,audio/mpeg,video/mp4",
+        exts: [".mp3", ".mp4"],
+        badge: "MP3 / MP4 ONLY (MAX 30MB)",
+        notice: "ACCEPTED FORMATS: MP3 (Audio Track) or MP4 (if your Fashion Show uses a stage backdrop video)."
+      },
+      "PPTs": {
+        accept: ".ppt,.pptx,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation",
+        exts: [".ppt", ".pptx"],
+        badge: "PPT / PPTX ONLY (MAX 30MB)",
+        notice: "MANDATORY FORMAT: PPT / PPTX ONLY — Upload your Business Event / Case Study presentation (also bring a backup on Pendrive on event day)."
+      }
+    };
+
+    mediaEventSelectEl.addEventListener("change", () => {
+      const rule = MEDIA_RULES[mediaEventSelectEl.value];
+      document.getElementById("err-mediaEventSelect").classList.add("hidden");
+      mediaFileInputEl.value = "";
+      if (!rule) return;
+      mediaFileInputEl.accept = rule.accept;
+      mediaFormatBadgeEl.textContent = rule.badge;
+      mediaFileStatusEl.textContent = "No file chosen";
+      mediaRuleAlertTextEl.textContent = rule.notice;
+      mediaRuleAlertEl.classList.remove("hidden");
+    });
+
+    mediaFileInputEl.addEventListener("change", () => {
+      const rule = MEDIA_RULES[mediaEventSelectEl.value];
+      const file = mediaFileInputEl.files && mediaFileInputEl.files[0];
+      const errEl = document.getElementById("err-mediaFileInput");
+      if (!rule) {
+        mediaFileInputEl.value = "";
+        showToast("Please select an Event first.");
+        return;
+      }
+      if (!file) return;
+      const lower = file.name.toLowerCase();
+      const validExt = rule.exts.some((ext) => lower.endsWith(ext));
+      const validSize = file.size <= 30 * 1024 * 1024;
+      if (!validExt || !validSize) {
+        mediaFileInputEl.value = "";
+        mediaFileStatusEl.textContent = `Invalid file — ${rule.badge}`;
+        errEl.classList.remove("hidden");
+        return;
+      }
+      errEl.classList.add("hidden");
+      mediaFileStatusEl.textContent = `✓ ${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
+    });
+
+    // -------------------------------------------------------------------------
+    // 7. WEBHOOK SUBMISSION & CONFIRMATION MODAL
+    // -------------------------------------------------------------------------
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        if (!file) return resolve(null);
+        const reader = new FileReader();
+        reader.onload = () => {
+          const base64 = String(reader.result).split(",")[1];
+          resolve({ name: file.name, mimeType: file.type || "application/octet-stream", base64 });
+        };
+        reader.onerror = () => reject(reader.error || new Error("Unable to read the selected file."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function sendToWebhook(payload) {
+      if (!APPS_SCRIPT_WEBHOOK_URL) {
+        throw new Error("Submissions are not connected yet. The portal administrator must add the Apps Script Web App URL.");
+      }
+      await fetch(APPS_SCRIPT_WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    // Submit CC / PRNC Registration Form
+    document.getElementById("eventRegistrationForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      let isValid = true;
+
+      const isCC = currentRegMode === "cc";
+      const leaderName = document.getElementById("regLeaderName").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+      const ccCode = isCC
+        ? document.getElementById("regCcCode").value
+        : document.getElementById("regPrncTag").value.trim();
+      const category = regCategoryEl.value;
+      const eventName = regEventEl.value;
+      const teamSize = parseInt(regTeamSizeEl.value, 10);
+      const colPdf = document.getElementById("regCollegePdf").files[0];
+      const adhPdf = document.getElementById("regAadharPdf").files[0];
+      const declared = document.getElementById("regDeclaration").checked;
+
+      const check = (errId, ok) => {
+        document.getElementById(errId).classList.toggle("hidden", ok);
+        if (!ok) isValid = false;
+      };
+
+      check("err-regLeaderName", !!leaderName);
+      check("err-regEmail", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+      check("err-regPhone", /^\d{10}$/.test(phone));
+      if (isCC) check("err-regCcCode", !!ccCode);
+      else check("err-regPrncTag", !!ccCode);
+      check("err-regCategory", !!category);
+      if (category) check("err-regEvent", !!eventName);
+
+      let sizeValid = !isNaN(teamSize) && teamSize >= 1;
+      if (sizeValid && selectedEventObj && (teamSize < selectedEventObj.min || teamSize > selectedEventObj.max)) {
+        document.getElementById("err-regTeamSize").textContent =
+          `⚠ ${selectedEventObj.name} requires ${selectedEventObj.min} to ${selectedEventObj.max} participants.`;
+        sizeValid = false;
+      }
+      check("err-regTeamSize", sizeValid);
+
+      const participants = [];
+      let allNamesFilled = true;
+      document.querySelectorAll("#participantsGrid input").forEach((inp) => {
+        const val = inp.value.trim();
+        if (!val) {
+          inp.classList.add("input-invalid");
+          allNamesFilled = false;
+        } else {
+          inp.classList.remove("input-invalid");
+          participants.push(val);
+        }
+      });
+      if (sizeValid) check("err-participants", allNamesFilled && participants.length === teamSize);
+
+      check("err-regCollegePdf", !!colPdf);
+      check("err-regAadharPdf", !!adhPdf);
+      check("err-regDeclaration", declared);
+
+      if (!isValid) {
+        showToast("Please complete all highlighted required fields.");
+        return;
+      }
+
+      const submitBtn = document.getElementById("regSubmitBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting Registration...";
+
+      const cleanTag = ccCode.replace(/[^a-zA-Z0-9]/g, "").toUpperCase() || "ENTRY";
+      const refId = `${isCC ? "SHN26" : "PRNC26"}-${cleanTag}-${Math.floor(1000 + Math.random() * 9000)}`;
+      const workbookTarget = selectedEventObj ? selectedEventObj.day : "Day 3";
+      const baseSheet = selectedEventObj ? selectedEventObj.sheetBase : eventName;
+      const sheetName = isCC ? baseSheet : `${baseSheet} PRNC`;
+
+      try {
+        const [colB64, adhB64] = await Promise.all([
+          fileToBase64(colPdf),
+          fileToBase64(adhPdf)
+        ]);
+
+        await sendToWebhook({
+          action: "registration",
+          refId,
+          timestamp: new Date().toISOString(),
+          entryType: isCC ? "CC" : "PRNC",
+          ccCode,
+          leaderName,
+          role: isCC ? "Contingent Leader (CL)" : "PRNC Team Lead",
+          email,
+          phone: `+91 ${phone}`,
+          category,
+          eventName,
+          workbookTarget,
+          sheetName,
+          teamSize,
+          participants,
+          collegePdfFile: colB64,
+          aadharPdfFile: adhB64
+        });
+
+        showConfirmModal(
+          isCC ? "Registration Request Sent" : "PRNC Request Sent",
+          refId,
+          `${eventName}${isCC ? "" : " (PRNC)"}`,
+          ccCode,
+          `${teamSize} Participant${teamSize > 1 ? "s" : ""}`,
+          "registration"
+        );
+      } catch (err) {
+        console.error("Registration submission failed:", err);
+        showToast(err.message || "Unable to submit registration. Please try again.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = isCC ? "Register Contingent" : "Register PRNC Entry";
+      }
+    });
+
+    // Submit Stage Media & PPT Upload Form
+    document.getElementById("stageMediaForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      let isValid = true;
+
+      const entryType = document.querySelector('input[name="mediaEntryType"]:checked').value;
+      const isCC = entryType === "CC";
+      const codeVal = isCC
+        ? document.getElementById("mediaCcCode").value
+        : document.getElementById("mediaPrncCode").value.trim();
+      const leadName = document.getElementById("mediaLeadName").value.trim();
+      const phone = document.getElementById("mediaPhone").value.trim();
+      const sheetName = mediaEventSelectEl.value;
+      const file = mediaFileInputEl.files && mediaFileInputEl.files[0];
+
+      const check = (errId, ok) => {
+        document.getElementById(errId).classList.toggle("hidden", ok);
+        if (!ok) isValid = false;
+      };
+
+      if (isCC) check("err-mediaCcCode", !!codeVal);
+      else check("err-mediaPrncCode", !!codeVal);
+      check("err-mediaLeadName", !!leadName);
+      check("err-mediaPhone", /^\d{10}$/.test(phone));
+      check("err-mediaEventSelect", !!sheetName);
+      check("err-mediaFileInput", !!file);
+
+      if (!isValid) {
+        showToast("Please complete all required fields for Stage Media / PPT upload.");
+        return;
+      }
+
+      const submitBtn = document.getElementById("mediaSubmitBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Uploading File...";
+
+      const cleanTag = codeVal.replace(/[^a-zA-Z0-9]/g, "").toUpperCase() || "MEDIA";
+      const refId = `MEDIA26-${cleanTag}-${Math.floor(1000 + Math.random() * 9000)}`;
+      try {
+        const mediaPayload = await fileToBase64(file);
+
+        await sendToWebhook({
+          action: "media",
+          refId,
+          timestamp: new Date().toISOString(),
+          entryType,
+          ccCode: codeVal,
+          submitter: leadName,
+          phone: `+91 ${phone}`,
+          sheetName,
+          fileName: file.name,
+          mediaFilePayload: mediaPayload
+        });
+
+        showConfirmModal(
+          "File Request Sent",
+          refId,
+          sheetName,
+          `${codeVal} (${entryType})`,
+          file.name,
+          "media"
+        );
+
+        document.getElementById("stageMediaForm").reset();
+        document.getElementById("mediaCcSelectWrap").classList.remove("hidden");
+        document.getElementById("mediaPrncInputWrap").classList.add("hidden");
+        mediaRuleAlertEl.classList.add("hidden");
+        mediaFileStatusEl.textContent = "Select an event above first";
+      } catch (err) {
+        console.error("Stage file submission failed:", err);
+        showToast(err.message || "Unable to submit this file. Please try again.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Stage Media / Presentation";
+      }
+    });
+
+    // Confirmation Modal & "Register Another Event (Keep CL Details)"
+    let lastModalSource = "registration";
+    function showConfirmModal(title, ref, eventLabel, code, summary, source) {
+      lastModalSource = source;
+      document.getElementById("confirmTitle").textContent = title;
+      document.getElementById("confirmRef").textContent = ref;
+      document.getElementById("confirmEvent").textContent = eventLabel;
+      document.getElementById("confirmCode").textContent = code;
+      document.getElementById("confirmSummary").textContent = summary;
+
+      const btn = document.getElementById("registerAnotherBtn");
+      btn.textContent = source === "registration"
+        ? "Register Another Event (Keep CL Details)"
+        : "Done & Close";
+
+      document.getElementById("confirmModal").classList.remove("hidden");
+    }
+
+    document.getElementById("registerAnotherBtn").addEventListener("click", () => {
+      document.getElementById("confirmModal").classList.add("hidden");
+      if (lastModalSource === "registration") {
+        regCategoryEl.value = "";
+        regEventEl.innerHTML = "";
+        document.getElementById("regEventSection").classList.add("hidden");
+        regTeamSizeEl.value = "";
+        document.getElementById("participantsBox").classList.add("hidden");
+        document.getElementById("regCollegePdf").value = "";
+        document.getElementById("regAadharPdf").value = "";
+        document.getElementById("regCollegePdfLabel").textContent = "No file chosen";
+        document.getElementById("regAadharPdfLabel").textContent = "No file chosen";
+        document.getElementById("regDeclaration").checked = false;
+        selectedEventObj = null;
+        document.getElementById("registrationCard").scrollIntoView({ behavior: "smooth" });
+      }
+    });
+
+    function showToast(msg) {
+      const banner = document.getElementById("toastBanner");
+      document.getElementById("toastText").textContent = msg;
+      banner.classList.remove("hidden");
+      clearTimeout(window.__shaanToastTimer);
+      window.__shaanToastTimer = setTimeout(() => banner.classList.add("hidden"), 2800);
+    }
+  </script>
+</body>
+</html>
